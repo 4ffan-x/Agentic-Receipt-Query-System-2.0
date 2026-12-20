@@ -1,0 +1,135 @@
+# Phase 0: Repo Audit
+
+## Audit date
+
+- 2026-12-20
+- Read-only audit; no application code was changed.
+
+## Repository structure
+
+```text
+src/
+  pipeline.py
+  receipt_agent_loop.py
+  receipt_to_text.py
+  __init__.py
+scripts/
+  setup_collection.py
+  run_pipeline_test.py
+  retrieve_test.py
+  store_receipt.py
+  store_firstpoint.py
+  test_connection.py
+  test_embedding.py
+  ollama_api_test.py
+  __init__.py
+notebooks/
+  agentic__receipt_query_system.ipynb
+assets/
+  receipt_example.jpg
+  receipt_example_2.png
+  receipt_example_3.png
+  receipt_example_4.png
+qdrant_storage/
+  Qdrant collection and segment files
+agent_logs/
+  20-12-2026.md
+.github/
+  copilot-instructions.md
+```
+
+## How the system runs
+
+1. Start Docker and Qdrant on ports `6333` and `6334`.
+2. Create the Qdrant collection:
+   `python -m scripts.setup_collection`
+3. Ingest the sample receipt:
+   `python -m scripts.run_pipeline_test`
+4. Start the interactive answer agent:
+   `python -m src.receipt_agent_loop`
+5. Ask receipt or general questions. Type `exit` or `quit` to stop.
+
+The ingestion script:
+
+- Opens `assets/receipt_example.jpg`.
+- Calls `src.pipeline.store_receipt(...)`.
+- Loads Donut and BGE-M3 in [src/pipeline.py](/C:/Users/Affan/Desktop/Agentic-Receipt-Query-System-2.0/src/pipeline.py).
+- Converts the parsed receipt to embedding text.
+- Upserts the vector and parsed payload into Qdrant collection `receipts`.
+
+The question-answer loop:
+
+- Sends a question to Ollama model `qwen2.5:3b`.
+- Gives Qwen one Ollama tool: `search_receipts`.
+- If Qwen chooses it, [src/receipt_agent_loop.py](/C:/Users/Affan/Desktop/Agentic-Receipt-Query-System-2.0/src/receipt_agent_loop.py) embeds the chosen query with BGE-M3.
+- Qdrant returns up to five semantic matches.
+- The payloads are sent back to Qwen for a final answer.
+- General questions can be answered without Qdrant search.
+
+## Existing skills
+
+The only implemented router skill/tool is `search_receipts`.
+
+There is currently no separate skill registry or Pydantic schema. It is not possible to validate routing JSON against a contract yet. This is a planned Phase 1 implementation, not a current mismatch in behavior.
+
+## Receipt storage
+
+- Receipt vectors and payload JSON are stored in Qdrant collection `receipts`.
+- Local persistent data is under `qdrant_storage/`.
+- The collection is configured for 1024-dimensional Cosine vectors.
+- No SQLite database or structured receipt table exists yet.
+- No review queue, extraction schema, or SQL aggregation store exists yet.
+- The current Qdrant hit payload does not expose a consistent receipt ID contract, and the agent currently does not require receipt-ID citations.
+
+## Dependencies and environment
+
+Confirmed installed versions:
+
+- `torch==2.7.0`
+- `Pillow==11.2.1`
+- `requests==2.32.3`
+- `pydantic==2.12.4`
+
+Package metadata was not found for:
+
+- `transformers`
+- `qdrant-client`
+- `FlagEmbedding`
+- `pytest`
+
+This means the audit did not confirm that these dependencies are installed in the active environment.
+
+Ollama has these local tags:
+
+- `qwen2.5:3b`
+- `qwen2.5:7b`
+- `phi3:mini`
+
+Docker Desktop was not reachable during the audit, so the running status of the Qdrant container was not confirmed.
+
+The repository does not currently contain the ignored `model/` directory required by the Donut path.
+
+## Mismatches with PROJECT.md
+
+- `src/skills/schema.py` does not exist yet; it is a Phase 1 target.
+- `eval/golden.jsonl` and `eval/run_eval.py` do not exist yet.
+- `logs/traces.jsonl` and trace logging do not exist yet.
+- `src/extraction/receipt_schema.py` and the SQLite receipt store do not exist yet.
+- No SQL aggregation skill exists yet.
+- No CI workflow exists yet; `.github/` only contains Copilot instructions.
+- No MCP server exists yet.
+- No baseline metrics or benchmark scripts exist yet.
+- The README correctly describes the prototype, but the project plan's future Phase 1-18 infrastructure is mostly not implemented.
+
+## Confirmation
+
+Confirmed during the learning walkthrough:
+
+- The top-level folder organization matches the project understanding.
+- The end-to-end ingestion script is a flow the user has used.
+- Qdrant is understood as the location for vectors and receipt payloads.
+- The existing `search_receipts`-only routing behavior matches the implementation.
+
+## Phase 0 status
+
+Repository structure, entry points, routing behavior, storage, dependencies, and project mismatches are documented.
