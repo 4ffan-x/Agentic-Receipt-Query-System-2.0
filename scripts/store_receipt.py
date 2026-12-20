@@ -1,7 +1,7 @@
 from qdrant_client import QdrantClient
 from qdrant_client.models import PointStruct
 from FlagEmbedding import BGEM3FlagModel
-from receipt_to_text import receipt_to_text
+from src.receipt_to_text import receipt_to_text
 
 client = QdrantClient(host="localhost", port=6333)
 model = BGEM3FlagModel('BAAI/bge-m3')

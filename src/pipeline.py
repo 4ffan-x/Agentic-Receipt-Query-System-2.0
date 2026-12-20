@@ -4,7 +4,7 @@ import json
 from qdrant_client import QdrantClient
 from qdrant_client.models import PointStruct
 from FlagEmbedding import BGEM3FlagModel
-from receipt_to_text import receipt_to_text
+from src.receipt_to_text import receipt_to_text
 
 processor = DonutProcessor.from_pretrained("./model/extracted/donut_cord_final_v2")
 donut_model = VisionEncoderDecoderModel.from_pretrained("./model/extracted/donut_cord_final_v2")

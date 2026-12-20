@@ -46,14 +46,15 @@ Example answer from the visible receipt: **1,591,600**. This is a manually read 
 
 | File or folder | Purpose |
 | --- | --- |
-| `Notebook/agentic__receipt_query_system.ipynb` | Explores CORD-V2 and fine-tunes the Donut receipt model. |
-| `pipeline.py` | Extracts a receipt image with Donut, creates an embedding, and upserts the parsed JSON into Qdrant. |
-| `receipt_to_text.py` | Converts parsed menu items and totals into text for embedding. |
-| `setup_collection.py` | Creates the Qdrant `receipts` collection with 1024-dimensional cosine vectors. Run once for a new database. |
-| `receipt_agent_loop.py` | Interactive Qwen agent with an optional Qdrant receipt-search tool. |
-| `run_pipeline_test.py` | Runs the image-to-Qdrant pipeline using `assets/receipt_example.jpg`. |
-| `retrive_test.py` | Standalone semantic-search test. |
-| `store_receipt.py`, `store_firstpoint.py` | Example scripts for inserting receipt payloads into Qdrant. |
+| `notebooks/agentic__receipt_query_system.ipynb` | Explores CORD-V2 and fine-tunes the Donut receipt model. |
+| `src/pipeline.py` | Extracts a receipt image with Donut, creates an embedding, and upserts the parsed JSON into Qdrant. |
+| `src/receipt_to_text.py` | Converts parsed menu items and totals into text for embedding. |
+| `src/receipt_agent_loop.py` | Interactive Qwen agent with an optional Qdrant receipt-search tool. |
+| `scripts/setup_collection.py` | Creates the Qdrant `receipts` collection with 1024-dimensional cosine vectors. Run once for a new database. |
+| `scripts/run_pipeline_test.py` | Runs the image-to-Qdrant pipeline using `assets/receipt_example.jpg`. |
+| `scripts/retrieve_test.py` | Standalone semantic-search test. |
+| `scripts/store_receipt.py`, `scripts/store_firstpoint.py` | Example scripts for inserting receipt payloads into Qdrant. |
+| `scripts/` | Diagnostic and setup scripts for Ollama, Qdrant, and embeddings. |
 | `assets/` | Sample receipt images. |
 
 ---
@@ -90,7 +91,7 @@ docker run --name qdrant -p 6333:6333 -p 6334:6334 -v "${PWD}/qdrant_storage:/qd
 For later starts, use `docker start qdrant`. Create the collection once before inserting receipts:
 
 ```powershell
-python setup_collection.py
+python -m scripts.setup_collection
 ```
 
 The trained Donut model and Qdrant database are local assets and are ignored by Git. They are not downloaded by the setup commands above. Place the trained checkpoint at the path shown above before running image ingestion.
@@ -102,13 +103,13 @@ The trained Donut model and Qdrant database are local assets and are ignored by 
 With Qdrant running and the trained Donut checkpoint available, ingest the sample image:
 
 ```powershell
-python run_pipeline_test.py
+python -m scripts.run_pipeline_test
 ```
 
 Then start the interactive question loop:
 
 ```powershell
-python receipt_agent_loop.py
+python -m src.receipt_agent_loop
 ```
 
 Ask general questions directly, or ask about a purchase, for example: `How much did I spend on pizza?`. Type `exit` or `quit` to leave.

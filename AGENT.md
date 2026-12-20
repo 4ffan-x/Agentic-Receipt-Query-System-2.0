@@ -1,5 +1,6 @@
 This is the Agentic Receipt Query System (Python, runs locally: fine-tuned Donut extraction, Qdrant + bge-m3 retrieval, local Qwen via Ollama, skill routing). Full spec: PROJECT.md. Read it before any task.
 - Never edit PROJECT.md. Record progress, assumptions, package versions and measured results in PROGRESS.md after every phase.
+- Keep a change log in the agent_logs/ folder. Use one file per date, named DD-MM-YYYY.md (create today's file if it doesn't exist). After every change you make, append an entry with: the time, the phase, each file created, modified or deleted, what each change does and why, and any command you ran. Only append. Never edit or delete earlier entries or earlier date files. Do not make a change without logging it.
 - Work one phase at a time. After each phase give: file tree changes, run commands, a test checklist, and what's not done. Then stop and wait for my confirmation.
 - Before coding a phase, state in 3-6 lines what you'll build and which files change.
 - The skill names and their JSON argument schemas in PROJECT.md are a contract with the router and the eval set. Don't change them. Keep them in one file: src/skills/schema.py.
