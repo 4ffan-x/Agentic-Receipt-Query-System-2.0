@@ -133,3 +133,51 @@ Confirmed during the learning walkthrough:
 ## Phase 0 status
 
 Repository structure, entry points, routing behavior, storage, dependencies, and project mismatches are documented.
+
+# Phase 0A: Environment Check
+
+## Environment checked
+
+- Python executable: `C:\Users\Affan\Desktop\Agentic-Receipt-Query-System\venv\Scripts\python.exe`
+- Python version: `3.10.11`
+- This is the explicitly requested venv; it is in the similarly named `Agentic-Receipt-Query-System` folder, not this `Agentic-Receipt-Query-System-2.0` repository.
+- CUDA availability: `False`; checks used CPU and did not run inference.
+
+## Installed package versions
+
+| Package | Version | Check |
+| --- | --- | --- |
+| transformers | 5.17.0 | Imported; Donut processor and config loaded |
+| qdrant-client | 1.19.1 | Imported; queried Qdrant |
+| FlagEmbedding | 1.4.2 | Imported |
+| pytest | 9.2.0 | Imported |
+| pydantic | 2.13.5 | Imported |
+| torch | 2.14.0 | Imported; CUDA unavailable |
+| Pillow | 12.3.0 | Installed in supplied venv |
+| requests | 2.34.2 | Installed in supplied venv |
+
+Created [requirements.txt](/C:/Users/Affan/Desktop/Agentic-Receipt-Query-System-2.0/requirements.txt) with these exact versions. No packages were installed.
+
+## Service and model checks
+
+- Qdrant API at `http://localhost:6333` responded; the `receipts` collection status was `green`.
+- Docker reports the Qdrant container `elegant_agnesi` is running and publishing ports `6333` and `6334`.
+- Exact Qdrant count is **7 points**. The user confirmed 7 is the expected count; the earlier value of 8 was a guess. No Qdrant writes were issued.
+- Ollama API at `http://localhost:11434` responded and listed `qwen2.5:3b`.
+- Donut checkpoint files exist at `model/extracted/donut_cord_final_v2` in this repository. `DonutProcessor` and `VisionEncoderDecoderConfig` loaded with `local_files_only=True`. The model weights were not deserialized and no inference was run.
+- The same checkpoint path also exists under the supplied venv's parent project directory.
+
+## Checklist result
+
+- [x] Correct venv and Python version confirmed.
+- [x] Required packages imported and versions recorded.
+- [x] Qdrant reachable and collection status checked.
+- [x] Qdrant count confirmed as the expected 7 points.
+- [x] Ollama reachable and `qwen2.5:3b` available.
+- [x] Donut checkpoint files and local processor/config reachable.
+- [x] Pinned requirements recorded without installing packages.
+
+All Phase 0A environment checks are complete. No application code or receipt payloads were intentionally changed.
+
+- Dependency consistency check: `python -m pip check` returned `No broken requirements found.`
+- User confirmation: Qdrant's 7 points are expected; Phase 0A is complete. Phase 0B has not been started.
