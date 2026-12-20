@@ -1,0 +1,1 @@
+Before any task, read AGENT.md in the repo root and follow it exactly. Then read PROJECT.md and PROGRESS.md as AGENT.md instructs. If AGENT.md conflicts with anything else, AGENT.md wins.

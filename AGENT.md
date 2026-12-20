@@ -1,0 +1,14 @@
+This is the Agentic Receipt Query System (Python, runs locally: fine-tuned Donut extraction, Qdrant + bge-m3 retrieval, local Qwen via Ollama, skill routing). Full spec: PROJECT.md. Read it before any task.
+- Never edit PROJECT.md. Record progress, assumptions, package versions and measured results in PROGRESS.md after every phase.
+- Work one phase at a time. After each phase give: file tree changes, run commands, a test checklist, and what's not done. Then stop and wait for my confirmation.
+- Before coding a phase, state in 3-6 lines what you'll build and which files change.
+- The skill names and their JSON argument schemas in PROJECT.md are a contract with the router and the eval set. Don't change them. Keep them in one file: src/skills/schema.py.
+- Build the eval harness and record baseline numbers before any improvement. Never invent or estimate a metric. Every number must come from a run, with the command shown.
+- Anything involving math (sums, averages, counts, grouping) must go through SQL, never the LLM.
+- Never store an extraction that failed validation. Send low-confidence results to the review queue instead.
+- Every answer must cite the receipt IDs it used. If no receipt supports the answer, say so.
+- Don't invent package APIs. Check the package docs or examples and tell me the version used.
+- Don't add anything listed as out of scope in PROJECT.md.
+- I have no GPU and 8 GB RAM. Inference must run locally on CPU. Training only happens on Kaggle/Colab, and I run it myself.
+- I'm new to MCP, Ragas/DeepEval, GitHub Actions and GGUF benchmarking. Use simple readable code, comment non-obvious logic (routing, validation, SQL), and explain each new concept briefly the first time.
+- Free and open-source packages only.
