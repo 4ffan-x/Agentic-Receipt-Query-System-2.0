@@ -37,9 +37,14 @@ def search_receipts(query: str, limit: int = 5) -> List[Dict[str, Any]]:
 
     matches = []
     for hit in results.points:
+        payload = hit.payload or {}
+        receipt_id = payload.get("receipt_id")
+        if not receipt_id:
+            raise ValueError(f"Receipt point {hit.id} is missing receipt_id")
         matches.append({
+            "receipt_id": receipt_id,
             "score": float(hit.score),
-            "payload": hit.payload,
+            "payload": payload,
         })
     return matches
 
@@ -92,7 +97,10 @@ def run_agent(question: str) -> str:
                 "Answer general questions directly. For questions about the user's "
                 "own purchases, receipts, merchants, or spending, call the "
                 "search_receipts tool before answering. After receiving tool results, "
-                "answer only from those results; do not invent purchase details."
+                "answer only from those results; do not invent purchase details. "
+                "For receipt-based answers, cite the supporting receipt_id values "
+                "exactly. If no result supports the answer, say no saved receipt "
+                "supports it."
             )
         },
         {"role": "user", "content": question},
@@ -113,10 +121,19 @@ def run_agent(question: str) -> str:
     arguments = function.get("arguments", {})
     if isinstance(arguments, str):
         arguments = json.loads(arguments)
-    query = arguments.get("query", question).strip() or question
+    if not isinstance(arguments, dict):
+        raise ValueError("search_receipts arguments must be a JSON object")
+    query = arguments.get("query", question)
+    if not isinstance(query, str):
+        raise ValueError("search_receipts argument 'query' must be a string")
+    query = query.strip() or question
     print(f"[TOOL] Qwen chose receipt search: {query}", flush=True)
     results = search_receipts(query, limit=5)
-    print(f"[TOOL] Retrieved {len(results)} result(s)", flush=True)
+    receipt_ids = ", ".join(result["receipt_id"] for result in results) or "none"
+    print(
+        f"[TOOL] Retrieved {len(results)} result(s); receipt IDs: {receipt_ids}",
+        flush=True,
+    )
 
     messages.append(response["message"])
     messages.append({

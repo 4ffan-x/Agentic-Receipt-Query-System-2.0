@@ -1,9 +1,12 @@
+from io import BytesIO
+
 from transformers import DonutProcessor, VisionEncoderDecoderModel
 import torch
-import json
+from PIL import Image
 from qdrant_client import QdrantClient
 from qdrant_client.models import PointStruct
 from FlagEmbedding import BGEM3FlagModel
+from src.receipt_ids import receipt_id_from_bytes
 from src.receipt_to_text import receipt_to_text
 
 processor = DonutProcessor.from_pretrained("./model/extracted/donut_cord_final_v2")
@@ -26,16 +29,26 @@ def extract_receipt(image):
     cleaned = result.replace(processor.tokenizer.eos_token, "").replace(processor.tokenizer.pad_token, "")
     return processor.token2json(cleaned)
 
-def store_receipt(image, point_id):
-
+def store_receipt(image_bytes: bytes) -> str:
     """Full pipeline: image -> Donut -> embed -> Qdrant."""
 
-    parsed_json = extract_receipt(image)
+    receipt_id = receipt_id_from_bytes(image_bytes)
+    with Image.open(BytesIO(image_bytes)) as image:
+        parsed_json = extract_receipt(image)
     text = receipt_to_text(parsed_json)
     embedding = embed_model.encode([text])['dense_vecs'][0]
+    payload = dict(parsed_json)
+    payload["receipt_id"] = receipt_id
 
     qdrant_client.upsert(
         collection_name="receipts",
-        points=[PointStruct(id=point_id, vector=embedding.tolist(), payload=parsed_json)]
+        points=[
+            PointStruct(
+                id=receipt_id,
+                vector=embedding.tolist(),
+                payload=payload,
+            )
+        ],
     )
-    print(f"Stored: {text}")
+    print(f"Stored receipt {receipt_id}: {text}")
+    return receipt_id

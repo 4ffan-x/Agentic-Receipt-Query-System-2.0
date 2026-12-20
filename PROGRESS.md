@@ -181,3 +181,31 @@ All Phase 0A environment checks are complete. No application code or receipt pay
 
 - Dependency consistency check: `python -m pip check` returned `No broken requirements found.`
 - User confirmation: Qdrant's 7 points are expected; Phase 0A is complete. Phase 0B has not been started.
+
+# Phase 0B: Stable Receipt IDs
+
+## ID design
+
+- The image ingestion path computes SHA-256 over the exact original image bytes, then derives a deterministic UUIDv5 from that digest.
+- That UUID is used both as the Qdrant point ID and as `receipt_id` in the payload. Re-ingesting the same exact image therefore upserts the same point.
+- The two legacy sample writers also include `receipt_id`; since they have no source image, their demo IDs are derived from their source text or serialized sample JSON instead.
+
+## Collection and search flow
+
+- At the user's direction, `python -m scripts.setup_collection --recreate` deleted the 7 dummy points and recreated `receipts` using the existing 1024-dimensional Cosine configuration.
+- `scripts/setup_collection.py` now requires explicit `--recreate` to delete an existing collection; the default refuses to overwrite one.
+- `scripts/run_pipeline_test.py` reads the sample image bytes and no longer supplies a hardcoded point ID.
+- The search function includes `receipt_id` in each result and raises an explicit error if a point is missing the field. The tool-result JSON passes the ID to Ollama, and the system prompt instructs Qwen to cite supporting IDs.
+
+## Verification
+
+- The sample receipt was ingested twice. Both runs returned `4742c5f7-b134-5516-aa37-3635c35eb4cd`; the exact Qdrant count remained **1**.
+- Semantic search returned that same `receipt_id`.
+- A local Qwen answer cited `receipt_id: 4742c5f7-b134-5516-aa37-3635c35eb4cd`.
+- `python -m pytest -q tests` passed: **5 passed**.
+- `python -m compileall -q src scripts tests` completed successfully.
+- `git diff --check` completed successfully.
+- The first full assistant check exposed a non-string tool-call query and failed with `AttributeError`; explicit argument validation was added, and the final full assistant check succeeded.
+- The first run fetched BGE-M3 model files from Hugging Face Hub. Model inference and Qwen answering ran locally; subsequent BGE search verification used `HF_HUB_OFFLINE=1`.
+
+Phase 0B is complete. Phase 0C has not been started.

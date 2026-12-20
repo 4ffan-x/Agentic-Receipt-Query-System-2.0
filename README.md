@@ -50,7 +50,7 @@ Example answer from the visible receipt: **1,591,600**. This is a manually read 
 | `src/pipeline.py` | Extracts a receipt image with Donut, creates an embedding, and upserts the parsed JSON into Qdrant. |
 | `src/receipt_to_text.py` | Converts parsed menu items and totals into text for embedding. |
 | `src/receipt_agent_loop.py` | Interactive Qwen agent with an optional Qdrant receipt-search tool. |
-| `scripts/setup_collection.py` | Creates the Qdrant `receipts` collection with 1024-dimensional cosine vectors. Run once for a new database. |
+| `scripts/setup_collection.py` | Creates the Qdrant `receipts` collection with 1024-dimensional cosine vectors. Use `--recreate` to delete and replace the collection. |
 | `scripts/run_pipeline_test.py` | Runs the image-to-Qdrant pipeline using `assets/receipt_example.jpg`. |
 | `scripts/retrieve_test.py` | Standalone semantic-search test. |
 | `scripts/store_receipt.py`, `scripts/store_firstpoint.py` | Example scripts for inserting receipt payloads into Qdrant. |
@@ -73,7 +73,7 @@ Create and activate the virtual environment in PowerShell, then install the pack
 ```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
-python -m pip install torch transformers pillow qdrant-client FlagEmbedding requests
+python -m pip install -r requirements.txt
 ```
 
 Install Ollama separately and pull the answer model:
@@ -88,10 +88,16 @@ Start Qdrant from the project directory. The mounted folder persists Qdrant data
 docker run --name qdrant -p 6333:6333 -p 6334:6334 -v "${PWD}/qdrant_storage:/qdrant/storage" qdrant/qdrant
 ```
 
-For later starts, use `docker start qdrant`. Create the collection once before inserting receipts:
+For later starts, use `docker start qdrant`. Create the collection before inserting receipts:
 
 ```powershell
 python -m scripts.setup_collection
+```
+
+To intentionally reset it, deleting all of its points and recreating the collection:
+
+```powershell
+python -m scripts.setup_collection --recreate
 ```
 
 The trained Donut model and Qdrant database are local assets and are ignored by Git. They are not downloaded by the setup commands above. Place the trained checkpoint at the path shown above before running image ingestion.
@@ -105,6 +111,8 @@ With Qdrant running and the trained Donut checkpoint available, ingest the sampl
 ```powershell
 python -m scripts.run_pipeline_test
 ```
+
+The image's SHA-256 digest is converted to a deterministic UUID used as both the Qdrant point ID and the payload's `receipt_id`. Re-ingesting the exact same image upserts the same point instead of adding a duplicate.
 
 Then start the interactive question loop:
 
