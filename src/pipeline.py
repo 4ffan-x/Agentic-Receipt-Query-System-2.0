@@ -9,13 +9,23 @@ from FlagEmbedding import BGEM3FlagModel
 from src.receipt_ids import receipt_id_from_bytes
 from src.receipt_to_text import receipt_to_text
 
-processor = DonutProcessor.from_pretrained("./model/extracted/donut_cord_final_v2")
-donut_model = VisionEncoderDecoderModel.from_pretrained("./model/extracted/donut_cord_final_v2")
+processor = None
+donut_model = None
+qdrant_client = None
+embed_model = None
 
-qdrant_client = QdrantClient(host="localhost", port=6333)
-embed_model = BGEM3FlagModel('BAAI/bge-m3')
+
+def get_models():
+    global processor, donut_model, qdrant_client, embed_model
+    if processor is None:
+        processor = DonutProcessor.from_pretrained("./model/extracted/donut_cord_final_v2")
+        donut_model = VisionEncoderDecoderModel.from_pretrained("./model/extracted/donut_cord_final_v2")
+        qdrant_client = QdrantClient(host="localhost", port=6333)
+        embed_model = BGEM3FlagModel("BAAI/bge-m3")
+    return processor, donut_model, qdrant_client, embed_model
 
 def extract_receipt(image):
+    processor, donut_model, _, _ = get_models()
     pixel_values = processor(image, return_tensors="pt").pixel_values
     outputs = donut_model.generate(
         pixel_values,
@@ -32,6 +42,7 @@ def extract_receipt(image):
 def store_receipt(image_bytes: bytes) -> str:
     """Full pipeline: image -> Donut -> embed -> Qdrant."""
 
+    _, _, qdrant_client, embed_model = get_models()
     receipt_id = receipt_id_from_bytes(image_bytes)
     with Image.open(BytesIO(image_bytes)) as image:
         parsed_json = extract_receipt(image)

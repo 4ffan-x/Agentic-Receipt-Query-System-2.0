@@ -114,6 +114,15 @@ python -m scripts.run_pipeline_test
 
 The image's SHA-256 digest is converted to a deterministic UUID used as both the Qdrant point ID and the payload's `receipt_id`. Re-ingesting the exact same image upserts the same point instead of adding a duplicate.
 
+To ingest the receipt corpus resumably:
+
+```powershell
+python -m scripts.ingest_receipts --limit 5
+python -m scripts.ingest_receipts --all
+```
+
+The default limit is 5. The progress file is `data/ingestion_progress.jsonl`; successful and duplicate images are skipped, while failures remain retryable.
+
 Then start the interactive question loop:
 
 ```powershell

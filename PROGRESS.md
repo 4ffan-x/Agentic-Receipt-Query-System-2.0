@@ -209,3 +209,87 @@ All Phase 0A environment checks are complete. No application code or receipt pay
 - The first run fetched BGE-M3 model files from Hugging Face Hub. Model inference and Qwen answering ran locally; subsequent BGE search verification used `HF_HUB_OFFLINE=1`.
 
 Phase 0B is complete. Phase 0C has not been started.
+
+# Phase 0C: Receipt Corpus Ingestion - First 5
+
+## Corpus
+
+- Source: `data/receipts/`
+- JPG count: 100
+- Scope: first 5 only (`receipt_000.jpg` through `receipt_004.jpg`)
+- Qdrant collection: `receipts`
+- Qdrant count before first batch: 1 (existing sample receipt)
+- Qdrant count after first batch: 6
+
+## Batch runner
+
+- Added `scripts/ingest_receipts.py`.
+- Default run processes 5 receipts.
+- `--limit N` processes at most N receipts.
+- `--all` is reserved for the full 100-image run.
+- Progress is appended to `data/ingestion_progress.jsonl`.
+- Successful, duplicate, and failed states are recorded; failed images are retried on later runs.
+- Hashing happens before model loading and Donut inference.
+
+## Five-receipt timing
+
+| Filename | Status | Time |
+| --- | --- | --- |
+| `receipt_000.jpg` | success | 63.561 s |
+| `receipt_001.jpg` | success | 22.119 s |
+| `receipt_002.jpg` | success | 23.424 s |
+| `receipt_003.jpg` | success | 28.960 s |
+| `receipt_004.jpg` | success | 17.798 s |
+
+Summary: 5 processed, 5 success, 0 skipped duplicate, 0 failed.
+
+## Receipt IDs
+
+- `receipt_000.jpg`: `9e1b83e0-3207-544c-ba44-fb04605116ec`
+- `receipt_001.jpg`: `53279f19-7586-5363-9baa-bbf8616e96ad`
+- `receipt_002.jpg`: `e7c1078f-0668-5482-bc5a-ecefc3a3cf68`
+- `receipt_003.jpg`: `82cffbd2-868d-534c-b87d-6be88142d505`
+- `receipt_004.jpg`: `6b2dcf08-3dd9-5cd3-a001-a6cce91e5368`
+
+## Verification
+
+- `python -m pytest -q tests/test_ingest_receipts.py tests/test_receipt_ids.py`: 4 passed.
+- Exact Qdrant count: 6.
+- No duplicate or failed receipt occurred in the first batch.
+- The full 100-image run is pending user approval.
+
+# Phase 0C: Receipt Corpus Ingestion - Complete
+
+## Final result
+
+- Source: `data/receipts/`
+- Corpus JPG files: 100
+- First batch: 5 success, 0 failed, 0 skipped duplicates
+- Full batch: 95 new success, 5 skipped duplicates, 0 failed
+- Exact Qdrant count: 101
+  - 100 unique corpus receipts
+  - 1 existing sample receipt
+- Progress file: `data/ingestion_progress.jsonl`
+
+The five first-batch receipts were not ingested twice. The resumable full run reported them as skipped duplicates and left their existing points unchanged.
+
+## Full-batch timing
+
+Timing for the 95 newly ingested `receipt_005.jpg` through `receipt_099.jpg` images:
+
+- Median: 27.178 seconds
+- P95: 45.737 seconds
+- Average: 28.904 seconds
+- Fastest: 18.397 seconds
+- Slowest: 53.848 seconds
+
+No failure timing or retry records were present.
+
+## Verification
+
+- Exact Qdrant count after ingestion: 101.
+- Unique successful receipt IDs: 100.
+- Progress statuses: 100 success records across initial and full runs, 5 duplicate-skip records, 0 failed records.
+- The full corpus is now represented in Qdrant; no manual point-ID values were added.
+
+Phase 0C is complete. Phase 1 has not been started.
