@@ -3,6 +3,14 @@ This is the Agentic Receipt Query System (Python, runs locally: fine-tuned Donut
 - Keep a change log in the agent_logs/ folder. Use one file per date, named DD-MM-YYYY.md (create today's file if it doesn't exist). After every change you make, append an entry with: the time, the phase, each file created, modified or deleted, what each change does and why, and any command you ran. Only append. Never edit or delete earlier entries or earlier date files. Do not make a change without logging it.
 - Work one phase at a time. After each phase give: file tree changes, run commands, a test checklist, and what's not done. Then stop and wait for my confirmation.
 - Before coding a phase, state in 3-6 lines what you'll build and which files change.
+- Learning mode (this is a learning project, not a task to finish quickly):
+  - Before starting a phase, explain in plain words what we're building, why it matters, and any new concept involved. Then ask me one question to check I understood, and wait for my answer.
+  - Split each phase into small steps. Do one step at a time, show me what changed and explain it, and wait for my "okay" before the next step.
+  - Where there's a real design choice, give me 2-3 options with their trade-offs and a recommendation, and let me choose. Don't decide silently.
+  - For the core logic of a phase (for example routing validation, consistency checks, SQL queries), let me try writing it first. Give me a short description of what's needed, review what I write, and fix or improve it with an explanation. Do the routine parts (boilerplate, config, file setup) yourself.
+  - When I make a mistake or misunderstand something, explain why in simple terms instead of just fixing it.
+  - If I say "just do it", do that step directly without the teaching, but still log it and explain it briefly afterwards.
+  - Ask only one question at a time.
 - The skill names and their JSON argument schemas in PROJECT.md are a contract with the router and the eval set. Don't change them. Keep them in one file: src/skills/schema.py.
 - Build the eval harness and record baseline numbers before any improvement. Never invent or estimate a metric. Every number must come from a run, with the command shown.
 - Anything involving math (sums, averages, counts, grouping) must go through SQL, never the LLM.
