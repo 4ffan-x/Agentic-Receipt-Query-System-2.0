@@ -21,6 +21,7 @@ Success means I can state these five results, with numbers from real runs:
 - Baseline first: no improvement phase (Phase 6 onward) starts until the baseline in Phase 5 is recorded.
 - Every metric must come from a real run with the command shown. No estimates.
 - The golden set is frozen after Phase 5.
+- Receipt images, qdrant_storage/ and model/ must stay out of git and out of any cloud service.
 
 ## 4. Contracts (do not change without asking)
 - **Skills and their JSON argument schemas** live in `src/skills/schema.py`. The router, the eval set and the MCP server all depend on them.
@@ -58,13 +59,35 @@ Success means I can state these five results, with numbers from real runs:
 - List anything in this file that does not match the real repo.
 **Done when:** a written summary is in PROGRESS.md and I have confirmed it.
 
+## Phase 0A: Environment check
+**Goal:** Confirm the project runs in one known environment.
+**Do:**
+- Report the Python version, the environment used, and the installed versions of transformers, qdrant-client, FlagEmbedding, pytest, pydantic, torch.
+- Confirm Docker/Qdrant, Ollama (qwen2.5:3b) and the Donut weights in model/ are reachable. Report the Qdrant points_count.
+- Create or update requirements.txt with pinned versions (ask me before installing anything).
+**Done when:** one scripted command (or a short checklist) confirms every dependency works.
+
+## Phase 0B: Stable receipt IDs
+**Goal:** Every receipt has a unique, permanent ID.
+**Do:**
+- Add a receipt_id to each Qdrant payload and return it in search results. Offer me 2-3 ways to generate it with trade-offs, and let me choose.
+- Update the search flow so the ID reaches the final answer step.
+**Done when:** a search shows receipt IDs in its results, and re-ingesting the same receipt does not create a duplicate.
+
+## Phase 0C: Receipt corpus ingestion
+**Goal:** All my receipts are in the system.
+**Do:**
+- Write a batch script that ingests every image in data/receipts/ and reports successes, failures and skipped duplicates.
+**Done when:** the Qdrant points_count matches the number of ingested receipts.
+
 ## Phase 1: Skill schema contract
 **Goal:** One file defines every skill and its arguments.
 **Do:**
-- Create `src/skills/schema.py` with Pydantic models for each existing skill and its arguments.
-- Validate the router's JSON output against these models.
-**No behavior change.** Existing questions must work as before.
-**Done when:** the router output is validated, an invalid output produces a clear error, and a few manual questions still work.
+- Create `src/skills/schema.py` with Pydantic models for the arguments of `search_receipts`.
+- The router uses Ollama native tool calling, not free-text JSON. Validate the tool-call arguments against these models.
+- Model "no tool called, answer directly" as a valid outcome in the schema.
+**No behavior change.**
+**Done when:** valid tool calls pass, invalid arguments produce a clear error, and a few manual questions still work.
 
 ## Phase 2: Trace logging
 **Goal:** Every request leaves a record.
@@ -77,7 +100,7 @@ Success means I can state these five results, with numbers from real runs:
 ## Phase 3: Golden question set (draft)
 **Goal:** A fixed set of questions with known answers.
 **Do:**
-- Create `eval/golden.jsonl` with 60 to 100 questions. Each has: id, question, expected skill, expected arguments, expected answer value, expected receipt IDs.
+- Create `eval/golden.jsonl` with 60 to 100 questions. Each has: id, question, expected skill (or none for a direct answer), expected arguments, expected answer value, expected receipt IDs.
 - Cover: search by vendor, search by date, spending totals, averages, by-category and by-month questions, receipts that don't exist, and unanswerable questions that should be refused.
 - Draft the questions and tell me exactly which ground-truth answers I must verify by hand against my real receipts.
 **Done when:** I have verified every expected answer and said "verified".
@@ -145,7 +168,7 @@ Success means I can state these five results, with numbers from real runs:
 ## Phase 12: Router robustness
 **Goal:** Fail safely.
 **Do:**
-- On invalid JSON, retry once, then fall back to a clear message.
+- If the model returns missing or invalid tool-call arguments, retry once, then fall back to a clear message.
 - Add a refusal path for unanswerable questions, with the reason given.
 - Log every failure type in the trace.
 **Done when:** malformed outputs and out-of-scope questions are handled without crashing.
