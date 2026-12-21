@@ -1,10 +1,13 @@
 import gc
 import json
+import time
+from datetime import datetime, timezone
 from typing import List, Dict, Any
 
 import requests
 from qdrant_client import QdrantClient
 from pydantic import ValidationError
+from src.tracing import append_trace
 
 from src.skills.schema import (
     DirectAnswerOutcome,
@@ -78,6 +81,17 @@ RECEIPT_SEARCH_TOOL = [search_receipts_tool_definition()]
 
 
 def run_agent(question: str) -> str:
+    started = time.perf_counter()
+    routing_ms = 0.0
+    retrieval_ms = 0.0
+    generation_ms = 0.0
+    skill = "direct_answer"
+    arguments = {}
+    retrieved_receipt_ids = []
+    answer = ""
+    errors = []
+    tool_calls = []
+
     messages = [
         {
             "role": "system",
@@ -93,39 +107,80 @@ def run_agent(question: str) -> str:
         },
         {"role": "user", "content": question},
     ]
-    response = call_ollama(messages, tools=RECEIPT_SEARCH_TOOL)
-    tool_calls = response.get("message", {}).get("tool_calls", [])
-
     try:
+        routing_started = time.perf_counter()
+        response = call_ollama(messages, tools=RECEIPT_SEARCH_TOOL)
+        routing_ms = (time.perf_counter() - routing_started) * 1000
+        tool_calls = response.get("message", {}).get("tool_calls", [])
         router_outcome = parse_router_outcome(tool_calls)
-    except (ValidationError, ValueError, json.JSONDecodeError) as error:
-        raise ValueError(f"Invalid router output: {error}") from error
 
-    if isinstance(router_outcome, DirectAnswerOutcome):
-        answer = response.get("message", {}).get("content", "I could not generate an answer.")
+        if isinstance(router_outcome, DirectAnswerOutcome):
+            answer = response.get("message", {}).get(
+                "content",
+                "I could not generate an answer.",
+            )
+            print(f"\n[ANSWER] {answer}")
+            return answer
+
+        if not isinstance(router_outcome, SearchReceiptsToolCall):
+            raise ValueError("Unsupported router outcome")
+
+        skill = "search_receipts"
+        arguments = {"query": router_outcome.arguments.query}
+        query = router_outcome.arguments.query
+        print(f"[TOOL] Qwen chose receipt search: {query}", flush=True)
+
+        retrieval_started = time.perf_counter()
+        results = search_receipts(query, limit=5)
+        retrieval_ms = (time.perf_counter() - retrieval_started) * 1000
+        retrieved_receipt_ids = [
+            result["receipt_id"] for result in results
+        ]
+        receipt_ids = ", ".join(retrieved_receipt_ids) or "none"
+        print(
+            f"[TOOL] Retrieved {len(results)} result(s); receipt IDs: {receipt_ids}",
+            flush=True,
+        )
+
+        messages.append(response["message"])
+        messages.append({
+            "role": "tool",
+            "content": json.dumps(results, ensure_ascii=False),
+        })
+        generation_started = time.perf_counter()
+        final_response = call_ollama(messages)
+        generation_ms = (time.perf_counter() - generation_started) * 1000
+        answer = final_response.get("message", {}).get(
+            "content",
+            "I could not answer from the retrieved receipts.",
+        )
         print(f"\n[ANSWER] {answer}")
         return answer
-
-    if not isinstance(router_outcome, SearchReceiptsToolCall):
-        raise ValueError("Unsupported router outcome")
-    query = router_outcome.arguments.query
-    print(f"[TOOL] Qwen chose receipt search: {query}", flush=True)
-    results = search_receipts(query, limit=5)
-    receipt_ids = ", ".join(result["receipt_id"] for result in results) or "none"
-    print(
-        f"[TOOL] Retrieved {len(results)} result(s); receipt IDs: {receipt_ids}",
-        flush=True,
-    )
-
-    messages.append(response["message"])
-    messages.append({
-        "role": "tool",
-        "content": json.dumps(results, ensure_ascii=False),
-    })
-    final_response = call_ollama(messages)
-    answer = final_response.get("message", {}).get("content", "I could not answer from the retrieved receipts.")
-    print(f"\n[ANSWER] {answer}")
-    return answer
+    except (ValidationError, ValueError, json.JSONDecodeError) as error:
+        errors.append(str(error))
+        if tool_calls:
+            function = tool_calls[0].get("function", {})
+            if isinstance(function, dict) and function.get("name"):
+                skill = function["name"]
+        raise
+    except Exception as error:
+        errors.append(str(error))
+        raise
+    finally:
+        append_trace({
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "question": question,
+            "skill": skill,
+            "arguments": arguments,
+            "latency_ms": {
+                "routing": round(routing_ms, 3),
+                "retrieval": round(retrieval_ms, 3),
+                "generation": round(generation_ms, 3),
+            },
+            "retrieved_receipt_ids": retrieved_receipt_ids,
+            "answer": answer,
+            "errors": errors,
+        })
 
 
 if __name__ == "__main__":

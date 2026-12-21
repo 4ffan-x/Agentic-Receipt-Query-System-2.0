@@ -317,3 +317,37 @@ Phase 0C is complete. Phase 1 has not been started.
 - Pydantic validation package: 2.13.5.
 
 Phase 1 is complete. Phase 2 has not been started.
+
+# Phase 2: Trace Logging
+
+## Implementation
+
+- Added `src/tracing.py` for optional JSONL trace writing.
+- Trace logging is enabled only when `TRACE_LOGGING=1`, `true`, `yes`, or `on`; default is disabled.
+- Each request appends one JSON object to `logs/traces.jsonl` with:
+  - `timestamp`
+  - `question`
+  - `skill`
+  - `arguments`
+  - `latency_ms.routing`
+  - `latency_ms.retrieval`
+  - `latency_ms.generation`
+  - `retrieved_receipt_ids`
+  - `answer`
+  - `errors`
+- Wired tracing into `run_agent()` using high-resolution Python timing.
+- Direct-answer routing calls report routing latency; retrieval and generation remain 0 because no separate stages run.
+- Search calls report routing, retrieval, and final-generation latency.
+- Added `/logs/` to `.gitignore` because traces contain private questions and answers.
+
+## Verification
+
+- `python -m pytest -q tests`: 19 passed.
+- `python -m compileall -q src scripts tests`: passed.
+- `git diff --check`: passed.
+- With logging enabled, three live direct-answer questions produced exactly 3 JSONL lines.
+- All 3 lines contained the required fields and valid latency keys.
+- All 3 live records had an empty `errors` list.
+- Logging unit tests verify default-off behavior, enabled JSONL output, and error recording.
+
+Phase 2 is complete. Phase 3 has not been started.
