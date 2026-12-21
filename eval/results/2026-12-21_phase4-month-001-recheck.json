@@ -1,0 +1,89 @@
+{
+  "created_at": "2026-12-21T09:42:49.563898+00:00",
+  "label": "phase4-month-001-recheck",
+  "scorer_version": "1.1",
+  "golden_sha256": "79ae517ccbfca4d24dba96793179baefd1b5e92c8dba03d1dc480cbbac415b80",
+  "scorer_sha256": "0c9664072b934642a4a4ce9e35d3cc5f0cc75d585ca0c4a42c2434659164d7f2",
+  "status": "completed",
+  "case_ids": [
+    "month-001"
+  ],
+  "golden_case_count": 1,
+  "processed_case_count": 1,
+  "scored_case_count": 1,
+  "trace_file": "C:\\Users\\Affan\\AppData\\Local\\Temp\\receipt-query-eval\\2026-12-21_phase4-month-001-recheck_fc25ce3fa17142268f778759f388d7c8.jsonl",
+  "trace_files": [
+    "C:\\Users\\Affan\\AppData\\Local\\Temp\\receipt-query-eval\\2026-12-21_phase4-month-001-recheck_fc25ce3fa17142268f778759f388d7c8.jsonl"
+  ],
+  "metrics": {
+    "routing_accuracy": {
+      "correct": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "answer_correctness": {
+      "correct": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "recall_at_5": {
+      "correct": 0,
+      "total": 0,
+      "rate": null
+    },
+    "citation_correctness": {
+      "correct": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "no_match_pass_rate": {
+      "correct": 0,
+      "total": 0,
+      "rate": null
+    },
+    "system_errors": {
+      "count": 1,
+      "cases": [
+        {
+          "case_id": "month-001",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'query': 'January', 'type': 'string'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        }
+      ]
+    }
+  },
+  "eval_errors": {
+    "count": 0,
+    "cases": []
+  },
+  "system_errors": {
+    "count": 1,
+    "cases": [
+      {
+        "case_id": "month-001",
+        "errors": [
+          "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'query': 'January', 'type': 'string'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+        ]
+      }
+    ]
+  },
+  "abort_reason": null,
+  "cases": [
+    {
+      "case_id": "month-001",
+      "status": "system_error",
+      "elapsed_seconds": 28.028,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'query': 'January', 'type': 'string'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+      ]
+    }
+  ]
+}

@@ -410,3 +410,39 @@ The complete 71-case expected answer and receipt-ID list is available in `eval/m
 - `git diff --check`: passed.
 
 Phase 3 is complete as a draft. `eval/golden.jsonl` remains unfrozen; freezing is reserved for Phase 5. The Phase 5 baseline has not been started.
+
+# Phase 4: Eval Runner
+
+## Runner implementation
+
+- Added `eval/run_eval.py`, a plain-Python CLI with deterministic checks and no LLM judges.
+- Routing checks the expected skill and validates actual arguments against the Pydantic schema in `src/skills/schema.py`; it does not require the exact expected query text.
+- Answer correctness covers expected values, tolerant no-match wording with zero cited IDs, and a shared refusal rule for date/unanswerable cases: the answer indicates unavailable or indeterminable information and provides no specific spending amount.
+- Recall@5 is scored only for cases with expected receipt IDs. Citation correctness requires cited IDs to exist in the ingested corpus and support that case.
+- Each run uses its own trace file in the OS temp directory by default. `--trace-file` can select a different new path; `logs/traces.jsonl` is rejected.
+- Qdrant and Ollama preflight checks run before any case. Three consecutive service-connectivity errors abort the run.
+- Results are atomically checkpointed after every case. `--resume` skips completed cases and refuses to merge if the golden-file SHA-256, scorer SHA-256, selected case IDs, or order differs. An in-flight case without a completed checkpoint is retried.
+
+## Scorer freeze
+
+- Scorer version: **1.1**.
+- Scorer SHA-256: `0c9664072b934642a4a4ce9e35d3cc5f0cc75d585ca0c4a42c2434659164d7f2`.
+- Golden SHA-256 at verification: `79ae517ccbfca4d24dba96793179baefd1b5e92c8dba03d1dc480cbbac415b80`.
+- The exact `month-001` answer from the five-case smoke trace was re-scored: answer correctness passes, routing remains a miss because the model selected `search_receipts` rather than `direct_answer`, and citation correctness passes because it cited no IDs. Scorer 1.1 accepts this unavailable-information paraphrase without tuning to that specific output.
+- Scorer version 1.1 is frozen after this check. Any later scorer change requires explicit user approval and a rerun of the full 71-case evaluation.
+
+## Smoke evaluations (not the Phase 5 baseline)
+
+- Five-case command: `& 'C:\Users\Affan\Desktop\Agentic-Receipt-Query-System\venv\Scripts\python.exe' -m eval.run_eval --label phase4-smoke-5 --case-id item-001 --case-id nonexistent-001 --case-id future-001 --case-id average-001 --case-id month-001`.
+- Preflight passed. The run took 501.455 seconds: `item-001` 183.943 s; `nonexistent-001` 124.561 s; `future-001` 29.609 s; `average-001` 30.718 s; `month-001` 132.624 s.
+- Smoke metrics: routing 2/5; answer correctness 2/5; recall@5 1/2; citation correctness 3/5; no-match 1/1; eval errors 0; system errors 2 (`future-001`, `average-001`, both malformed router arguments).
+- Report: `eval/results/2026-12-21_phase4-smoke-5.json`.
+- A month-only live recheck was run after scorer changes. It produced a system error (invalid nested query argument) and an empty answer; report: `eval/results/2026-12-21_phase4-month-001-recheck.json`. The prior actual month answer was separately checked using scorer 1.1 and passed answer scoring.
+
+## Validation and pending work
+
+- `& 'C:\Users\Affan\Desktop\Agentic-Receipt-Query-System\venv\Scripts\python.exe' -m pytest -q tests`: 52 passed.
+- `& 'C:\Users\Affan\Desktop\Agentic-Receipt-Query-System\venv\Scripts\python.exe' -m compileall -q eval/run_eval.py tests/test_eval_runner.py`: passed.
+- Resume tests cover per-case checkpointing, interruption recovery, and refusal on golden/scorer hash changes.
+- The full 71-case evaluation has **not** been run. Phase 4 end-to-end verification and Phase 5 baseline remain pending the user's exact message `start full eval`.
+- Full-run command for the user's terminal: `& 'C:\Users\Affan\Desktop\Agentic-Receipt-Query-System\venv\Scripts\python.exe' -m eval.run_eval --label phase4-full`. To resume an interrupted run with the same case selection: add `--resume`.

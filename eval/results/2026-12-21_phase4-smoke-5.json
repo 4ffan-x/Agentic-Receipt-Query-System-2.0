@@ -1,0 +1,146 @@
+{
+  "created_at": "2026-12-21T09:26:29.916781+00:00",
+  "label": "phase4-smoke-5",
+  "status": "completed",
+  "golden_case_count": 5,
+  "processed_case_count": 5,
+  "scored_case_count": 5,
+  "trace_file": "C:\\Users\\Affan\\AppData\\Local\\Temp\\receipt-query-eval\\2026-12-21_phase4-smoke-5_ee6f247a13434f2fab8b7350a34020da.jsonl",
+  "metrics": {
+    "routing_accuracy": {
+      "correct": 2,
+      "total": 5,
+      "rate": 0.4
+    },
+    "answer_correctness": {
+      "correct": 2,
+      "total": 5,
+      "rate": 0.4
+    },
+    "recall_at_5": {
+      "correct": 1,
+      "total": 2,
+      "rate": 0.5
+    },
+    "citation_correctness": {
+      "correct": 3,
+      "total": 5,
+      "rate": 0.6
+    },
+    "no_match_pass_rate": {
+      "correct": 1,
+      "total": 1,
+      "rate": 1.0
+    },
+    "system_errors": {
+      "count": 2,
+      "cases": [
+        {
+          "case_id": "future-001",
+          "errors": [
+            "3 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'self', 'argum... {'query': 'this year'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='self', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\narguments.arguments\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'query': 'this year'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "average-001",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': 'recorded_total:95'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+          ]
+        }
+      ]
+    }
+  },
+  "eval_errors": {
+    "count": 0,
+    "cases": []
+  },
+  "system_errors": {
+    "count": 2,
+    "cases": [
+      {
+        "case_id": "future-001",
+        "errors": [
+          "3 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'self', 'argum... {'query': 'this year'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='self', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\narguments.arguments\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'query': 'this year'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+        ]
+      },
+      {
+        "case_id": "average-001",
+        "errors": [
+          "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': 'recorded_total:95'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+        ]
+      }
+    ]
+  },
+  "abort_reason": null,
+  "cases": [
+    {
+      "case_id": "item-001",
+      "status": "scored",
+      "elapsed_seconds": 183.943,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "nonexistent-001",
+      "status": "scored",
+      "elapsed_seconds": 124.561,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": true,
+      "no_match_eligible": true,
+      "no_match_correct": true,
+      "system_errors": []
+    },
+    {
+      "case_id": "future-001",
+      "status": "system_error",
+      "elapsed_seconds": 29.609,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "3 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'self', 'argum... {'query': 'this year'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='self', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\narguments.arguments\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'query': 'this year'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+      ]
+    },
+    {
+      "case_id": "average-001",
+      "status": "system_error",
+      "elapsed_seconds": 30.718,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': 'recorded_total:95'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+      ]
+    },
+    {
+      "case_id": "month-001",
+      "status": "scored",
+      "elapsed_seconds": 132.624,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    }
+  ]
+}
