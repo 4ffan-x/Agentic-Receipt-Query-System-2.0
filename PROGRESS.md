@@ -293,3 +293,27 @@ No failure timing or retry records were present.
 - The full corpus is now represented in Qdrant; no manual point-ID values were added.
 
 Phase 0C is complete. Phase 1 has not been started.
+
+# Phase 1: Skill Schema Contract
+
+## Implementation
+
+- Added `src/skills/schema.py` as the single skill/argument contract.
+- Added Pydantic models for `SearchReceiptsArguments`, `SearchReceiptsToolCall`, and `DirectAnswerOutcome`.
+- Modeled no-tool-called as valid `DirectAnswerOutcome(skill="direct_answer")`.
+- Added `parse_router_outcome()` to validate native Ollama tool calls.
+- The `search_receipts` tool definition is generated from `SearchReceiptsArguments.model_json_schema()`.
+- Wired `src/receipt_agent_loop.py` to Pydantic validation.
+- Invalid or unknown tool calls now raise a clear `Invalid router output` or unknown-tool error.
+- Existing behavior is unchanged: direct answers bypass Qdrant; search calls use `search_receipts(query, limit=5)`.
+
+## Validation
+
+- `python -m pytest -q tests`: 16 passed.
+- `python -m compileall -q src scripts tests`: passed.
+- `git diff --check`: passed.
+- Direct-answer manual check: “What is 2 plus 2?” returned “2 plus 2 is 4” with no tool call.
+- Search manual check: a receipt question called `search_receipts` with query `sample receipt`, retrieved 5 results, and returned a cited receipt ID.
+- Pydantic validation package: 2.13.5.
+
+Phase 1 is complete. Phase 2 has not been started.

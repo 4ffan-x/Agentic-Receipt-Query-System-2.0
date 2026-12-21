@@ -58,5 +58,5 @@ def test_non_string_tool_query_fails_clearly(monkeypatch):
         },
     )
 
-    with pytest.raises(ValueError, match="query.*must be a string"):
+    with pytest.raises(ValueError, match="valid string"):
         receipt_agent_loop.run_agent("Find my receipt")

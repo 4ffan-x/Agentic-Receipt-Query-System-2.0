@@ -4,6 +4,14 @@ from typing import List, Dict, Any
 
 import requests
 from qdrant_client import QdrantClient
+from pydantic import ValidationError
+
+from src.skills.schema import (
+    DirectAnswerOutcome,
+    SearchReceiptsToolCall,
+    parse_router_outcome,
+    search_receipts_tool_definition,
+)
 
 MODEL_NAME = "qwen2.5:3b"
 OLLAMA_URL = "http://localhost:11434/api/chat"
@@ -66,27 +74,7 @@ def call_ollama(messages: List[Dict[str, str]], tools: List[Dict[str, Any]] = No
     return response.json()
 
 
-RECEIPT_SEARCH_TOOL = [{
-    "type": "function",
-    "function": {
-        "name": "search_receipts",
-        "description": (
-            "Search the user's saved receipt records for their purchases, items, "
-            "merchants, dates, totals, or personal spending. Use this when the "
-            "question asks about something the user bought or paid for."
-        ),
-        "parameters": {
-            "type": "object",
-            "properties": {
-                "query": {
-                    "type": "string",
-                    "description": "A concise semantic search query for the receipt records."
-                }
-            },
-            "required": ["query"]
-        }
-    }
-}]
+RECEIPT_SEARCH_TOOL = [search_receipts_tool_definition()]
 
 
 def run_agent(question: str) -> str:
@@ -108,25 +96,19 @@ def run_agent(question: str) -> str:
     response = call_ollama(messages, tools=RECEIPT_SEARCH_TOOL)
     tool_calls = response.get("message", {}).get("tool_calls", [])
 
-    if not tool_calls:
+    try:
+        router_outcome = parse_router_outcome(tool_calls)
+    except (ValidationError, ValueError, json.JSONDecodeError) as error:
+        raise ValueError(f"Invalid router output: {error}") from error
+
+    if isinstance(router_outcome, DirectAnswerOutcome):
         answer = response.get("message", {}).get("content", "I could not generate an answer.")
         print(f"\n[ANSWER] {answer}")
         return answer
 
-    tool_call = tool_calls[0]
-    function = tool_call.get("function", {})
-    if function.get("name") != "search_receipts":
-        raise ValueError(f"Unknown tool requested: {function.get('name')}")
-
-    arguments = function.get("arguments", {})
-    if isinstance(arguments, str):
-        arguments = json.loads(arguments)
-    if not isinstance(arguments, dict):
-        raise ValueError("search_receipts arguments must be a JSON object")
-    query = arguments.get("query", question)
-    if not isinstance(query, str):
-        raise ValueError("search_receipts argument 'query' must be a string")
-    query = query.strip() or question
+    if not isinstance(router_outcome, SearchReceiptsToolCall):
+        raise ValueError("Unsupported router outcome")
+    query = router_outcome.arguments.query
     print(f"[TOOL] Qwen chose receipt search: {query}", flush=True)
     results = search_receipts(query, limit=5)
     receipt_ids = ", ".join(result["receipt_id"] for result in results) or "none"
