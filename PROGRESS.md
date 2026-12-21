@@ -351,3 +351,62 @@ Phase 1 is complete. Phase 2 has not been started.
 - Logging unit tests verify default-off behavior, enabled JSONL output, and error recording.
 
 Phase 2 is complete. Phase 3 has not been started.
+
+# Phase 3: Golden Question Set - Draft
+
+## Draft result
+
+- Source labels: `data/labels_test.json`
+- Receipt images: 100
+- Draft questions: 71
+- Golden file: `eval/golden.jsonl`
+- Full hand-verification file: `eval/manual_verification.json`
+- Draft generator: `scripts/draft_golden.py`
+- Status: Phase 3 complete as a draft; not frozen (freezing is Phase 5).
+
+## Coverage
+
+- 20 item/vendor-style search questions
+- 15 receipt-total questions
+- 10 average questions
+- 6 by-month refusals
+- 10 nonexistent-receipt questions
+- 10 unanswerable questions
+
+The labels contain no vendor or receipt-date fields. Vendor searches are represented as item searches, and month/date questions are explicit refusals that explain the missing date ground truth.
+
+The 8 category total/average questions were dropped because the item-to-category assignments are subjective and the keyword classifier produced false matches. No category spending questions remain in the golden set.
+
+## Verification status
+
+- The user verified all 15 receipt totals and all 20 item-search cases, including `GOBLIN'S MACE` on `receipt_017.jpg`. `receipt_001.jpg`'s `J.STB PROMO` looked odd but was confirmed correct. The poor-quality `receipt_000.jpg` ticket line was removed because it is not a menu item. See `eval/verify_checklist.md`.
+- All 10 expected average values match independent SQLite aggregations over `data/labels_test.json`.
+- The date-field audit scanned 100 receipt labels and found zero date/date-time fields, supporting all six month-refusal cases.
+- The script audit found no exact or token-boundary item-name match for any of the 10 nonexistent-item cases.
+- The 10 nonexistent-item cases expect `search_receipts` with the item as `query`, a `no matching receipt` answer, and no receipt IDs.
+- The 10 unanswerable cases include three replacements: a future spending prediction, a personal preference, and activity data unavailable in receipts.
+
+The complete 71-case expected answer and receipt-ID list is available in `eval/manual_verification.json`.
+
+## Requested ground-truth audit (2026-12-21)
+
+- SQL audit of `data/labels_test.json`: 95 of 100 receipts have a labeled total. Their sum is 11,217,109; SQL `AVG` is 118074.83157894737 and `ROUND(AVG(total), 3)` is 118074.832. The overall-average question excludes the five receipts without recorded totals: `receipt_009.jpg`, `receipt_037.jpg`, `receipt_039.jpg`, `receipt_057.jpg`, and `receipt_076.jpg`.
+- The discarded keyword category calculation produced a 9,512,410 item-price sum, 1,704,699 below the receipt-total sum. These were diagnostic values only; all 8 category cases were removed because the assignments are subjective and the classifier gave false matches.
+- The rejected ordered-substring mapping and examples of false matches are preserved in `eval/category_mapping.md` for audit; they are not approved ground truth.
+- The audit checks all 10 nonexistent-item questions against 255 distinct item names found by recursive traversal of the label menus. All 10 have no exact or token-boundary phrase match. The draft's one-level flatten helper sees 232 unique names; the nested-only rows have no nonzero parsed prices, so they add no category amount.
+- Python calculations in `scripts/draft_golden.py` generate evaluation ground-truth values. The SQL-only rule applies to runtime answers; `scripts/audit_golden_labels.py` remains an independent SQLite cross-check for the overall average.
+- Date-field check: recursively inspected the 100 label payloads; zero keys named `date` or `datetime` were found.
+- All 10 expected average values were independently compared with SQLite averages over the labels; all matched after rounding to three decimals.
+- `eval/verify_items.md` now has 20 checked item-search cases.
+- The user requested removal of all 8 category total/average records from both eval JSON files; the remaining draft contains 71 cases.
+
+## Validation
+
+- `python -m pytest -q tests`: 23 passed.
+- Golden-set count: 71.
+- Unique question IDs: 71.
+- Skill mix: 45 `search_receipts`, 10 `spending_summary`, 16 `direct_answer`.
+- `python -m compileall -q src scripts tests`: passed.
+- `git diff --check`: passed.
+
+Phase 3 is complete as a draft. `eval/golden.jsonl` remains unfrozen; freezing is reserved for Phase 5. The Phase 5 baseline has not been started.
