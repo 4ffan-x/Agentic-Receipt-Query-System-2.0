@@ -503,3 +503,59 @@ The original saved report, scored with scorer 1.1 before the approved offline re
 - The frozen golden set still has SHA-256 `79ae517ccbfca4d24dba96793179baefd1b5e92c8dba03d1dc480cbbac415b80`.
 
 Phase 6, including the approved receipt-level currency follow-up, was confirmed complete by the user on 2026-12-22.
+
+# Phase 7: Consistency Checks and Confidence
+
+## Consistency rules
+
+- Added deterministic checks with `pass`, `fail`, and `not_verifiable` states and reason codes. A missing or non-positive total fails; a date before 2000 or after the audit date fails; a missing date is not verifiable.
+- Item amounts are compared only with a recorded subtotal, never directly with total. If a recorded discount exists, the check passes when item sum equals subtotal or item sum minus the discount magnitude equals subtotal. If items exceed subtotal without a recorded discount, the check is not verifiable with `POSSIBLE_UNRECORDED_DISCOUNT`; if items are below subtotal, it fails. A unit price without an extended line price is multiplied by its recorded quantity.
+- When all summary components exist, the check is `subtotal + tax + service_charge - discount magnitude == total`, within the selected tolerance. Missing inputs or Phase 6-invalid amounts are not verifiable.
+- The default rounding tolerance is 1 unit for IDR/JPY and 0.01 for INR/USD. Exact, 0.5%, and 1% modes are supported independently for reporting; they did not change the default.
+- A receipt needs review if any check fails or its total carries a Phase 6 review flag. It is not verifiable if no consistency check beyond total positivity can be verified; otherwise it is accepted. `not_verifiable` does not send a receipt to review.
+
+## Corrected audit of the 100 labeled receipts
+
+- Command: `python -m scripts.audit_consistency`.
+- Decisions: **59 accepted, 6 needs_review, 35 not_verifiable**.
+- Reason-code outcomes:
+  - `TOTAL_POSITIVE`: 94 pass; `TOTAL_MISSING`: 5 fail; one total is not verifiable because it carries `AMBIGUOUS_CURRENCY`.
+  - Item/subtotal checks: 60 pass, 36 `ITEMS_UNVERIFIABLE`, 2 `MALFORMED`, 1 `POSSIBLE_UNRECORDED_DISCOUNT`, and 1 `AMBIGUOUS_CURRENCY`. No item/subtotal mismatch remains.
+  - `SUMMARY_UNVERIFIABLE`: 99; one summary check passed. No summary mismatch was observed.
+  - `DATE_MISSING`: 100 not verifiable. No date was present in the labels.
+  - There were no non-positive total or implausible-date failures. The sole Phase 6 total-field flag was `AMBIGUOUS_CURRENCY` on `receipt_000.jpg`.
+- The four original item/subtotal failures were resolved as follows:
+  - `receipt_026.jpg`: now passes at 138000 vs subtotal 138000. Its 4000 unit price with quantity 2 is counted as 8000 because no extended line price was recorded for that item.
+  - `receipt_031.jpg`: now passes at 171000 minus the recorded discount magnitude 85500 = subtotal 85500.
+  - `receipt_033.jpg`: now passes at 184500 minus the recorded discount magnitude 67000 = subtotal 117500.
+  - `receipt_061.jpg`: now not verifiable, not failed. One discount remains raw and carries Phase 6 `MALFORMED` (`-2 600`); no cleanup or guessed value was applied.
+- One other over-subtotal receipt without a recorded discount is not verifiable with `POSSIBLE_UNRECORDED_DISCOUNT`.
+- Informational tolerance sweep: **60/60** receipts with verifiable amount checks passed at exact tolerance, **60/60** at 0.5%, and **60/60** at 1%. The tolerance policy was not tuned to these results.
+
+## Donut generation confidence
+
+- Installed versions: Transformers **5.17.0**, Torch **2.14.0+cpu**. Versioned [Transformers generation docs](https://huggingface.co/docs/transformers/v5.17.0/en/main_classes/text_generation) document `output_scores`, `output_logits`, and `return_dict_in_generate`. The five local runs returned per-step `scores`; the audit softmaxed each selected token's processed generation score. These are model token probabilities under the active generation processing, not calibrated correctness probabilities.
+- Command: `python -m scripts.audit_donut_confidence` (CPU; five receipts only). Generation time excludes image preprocessing/model loading:
+
+| Receipt | Generation seconds | Total text | Total token probability min / mean | Whole-output mean |
+| --- | ---: | --- | ---: | ---: |
+| `receipt_000.jpg` | 16.654 | `60.000` | 0.99908304 / 0.99949801 | 0.90899508 |
+| `receipt_001.jpg` | 15.067 | `91000` | 0.99302411 / 0.99644113 | 0.98021412 |
+| `receipt_002.jpg` | 12.956 | `28,000` | 0.51676649 / 0.75838247 | 0.97006861 |
+| `receipt_003.jpg` | 13.572 | `11,000` | 0.99973792 / 0.99986485 | 0.99003142 |
+| `receipt_004.jpg` | 13.458 | `174,600` | 0.98508322 / 0.99331266 | 0.94123747 |
+
+- Mean generation time was **14.341 seconds per receipt**. Transformers warned that the pipeline's existing `early_stopping` argument is ignored for single-beam generation; Phase 7 did not change runtime behavior.
+- `scripts/audit_donut_confidence.py` uses only the local model and receipt files; it does not initialize Qdrant or alter the runtime flow.
+
+## Tests and scope
+
+- Added focused tests for missing and invalid fields, total positivity, date bounds, IDR and two-decimal rounding, exact/percentage tolerances, summary tax/service/discount combinations, and overall decisions.
+- Added regression tests for signed discounts, menu-level discounts, unit-price quantity multiplication, unrecorded discounts, and preserving malformed discount text.
+- `python -m pytest -q tests`: **156 passed**.
+- `python -m compileall -q src\extraction scripts\audit_consistency.py scripts\audit_donut_confidence.py tests\test_consistency.py`: passed.
+- `git --no-pager diff --check`: passed.
+- `eval/golden.jsonl` remains unchanged at SHA-256 `79ae517ccbfca4d24dba96793179baefd1b5e92c8dba03d1dc480cbbac415b80`.
+- No runtime flow, Qdrant, Docker, `src/skills/schema.py`, frozen scorer, or golden-set content was changed. Phase 8 review-queue wiring is not included.
+
+Phase 7, including the approved discount-rule correction, was confirmed complete by the user on 2026-12-22.
