@@ -479,3 +479,27 @@ The original saved report, scored with scorer 1.1 before the approved offline re
 
 - `eval/golden.jsonl` is frozen at the SHA-256 above. Any modification requires the user's approval; approved changes require rerunning the full evaluation.
 - Phase 5 is complete. The baseline is recorded before any improvement phase.
+
+# Phase 6: Receipt Schema and Normalization
+
+## Schema and amount normalization
+
+- Added `src/extraction/receipt_schema.py` using the installed Pydantic 2.13.5. `ReceiptSchema` contains optional vendor, date, currency, total and tax fields, plus a default-empty list of line items. Date values validate as dates and serialize to ISO format.
+- Added `normalize_amount`, which preserves the original text and returns a `Decimal` only for unambiguous, supported values. The default currency is configurable and starts at IDR.
+- Both-separator amounts use the rightmost separator as decimal; repeated grouping accepts Western and Indian group sizes. A single separator followed by three digits is grouping for IDR/JPY and flagged as `AMBIGUOUS_SEPARATOR` for USD/INR. Zero-decimal currencies allow only zero-valued fractional digits.
+- Currency is detected once per receipt from all amount fields and any available header text, then applied to every amount on that receipt. The configurable `CURRENCY_MARKER_MAP` maps `₹`/`Rs`/`Rs.`/`INR` to INR, `Rp`/`Rp.`/`IDR` to IDR, and `$`/`USD` to USD; the existing `JPY` code is retained. Bare `$` is flagged `AMBIGUOUS_CURRENCY` unless the configured default is USD. Receipts with different detected currencies receive `CONFLICTING_CURRENCY`; all their amounts are held for review. Invalid formats and unknown currencies retain their raw text with `MALFORMED` or `UNRECOGNIZED_CURRENCY` flags.
+- No extraction/runtime code was connected or changed. `src/skills/schema.py`, the frozen scorer and golden set, Qdrant, Docker and databases were untouched.
+
+## Corpus audit and validation
+
+- A read-only pass over `data/labels_test.json` processed 100 labels and 703 monetary-field occurrences. The normalizer flagged 24 for review, all as `MALFORMED`.
+- Of 95 recorded receipt `total_price` fields, **0 were flagged**. Of 333 menu `price`/`unitprice` fields (including nested menu structures), **15 were flagged**, all `MALFORMED`; examples include `receipt_003.jpg` `@11000`, `receipt_012.jpg` `@120,000`, and `receipt_076.jpg` `*46000`. Raw strings were not cleaned or rewritten.
+- The receipt-level audit produced the same counts as the earlier pass: 24/703 overall, 0/95 receipt totals, and 15/333 item prices flagged. No currency conflicts or ambiguous-dollar markers were found in the labels. The labels contain no header-text fields, so header detection was covered by tests instead.
+- All 15 user-verified receipt totals normalized to their verified values with no review flags after receipt-level currency detection.
+- Tests cover each configured marker, receipt-level currency sharing and conflicts, all audited punctuation patterns, residual formats, and the 15 verified totals.
+- `python -m pytest -q tests`: 124 passed.
+- `python -m compileall -q src\extraction tests\test_receipt_schema.py`: passed.
+- `git --no-pager diff --check`: passed.
+- The frozen golden set still has SHA-256 `79ae517ccbfca4d24dba96793179baefd1b5e92c8dba03d1dc480cbbac415b80`.
+
+Phase 6, including the approved receipt-level currency follow-up, was confirmed complete by the user on 2026-12-22.
