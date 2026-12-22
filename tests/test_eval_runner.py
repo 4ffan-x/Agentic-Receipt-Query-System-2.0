@@ -95,6 +95,32 @@ def test_no_match_accepts_tolerant_wording_without_citations(answer):
     assert not score.recall_eligible
 
 
+@pytest.mark.parametrize("answer", [
+    "None of the saved receipts contain this item.",
+    "No saved receipt matches that item.",
+])
+def test_no_match_accepts_none_or_no_match_wording(answer):
+    case = make_case(
+        id="nonexistent-001",
+        expected_answer_value="no matching receipt",
+        expected_receipt_ids=[],
+    )
+    trace = make_trace(case, answer=answer)
+
+    assert score_case(case, trace, {RECEIPT_ID}).answer_correct
+
+
+def test_no_match_accepts_none_with_zero_cited_ids():
+    case = make_case(
+        id="nonexistent-001",
+        expected_answer_value="no matching receipt",
+        expected_receipt_ids=[],
+    )
+    trace = make_trace(case, answer="None.")
+
+    assert score_case(case, trace, {RECEIPT_ID}).answer_correct
+
+
 def test_no_match_with_a_cited_receipt_is_incorrect():
     case = make_case(
         id="nonexistent-001",
@@ -102,6 +128,20 @@ def test_no_match_with_a_cited_receipt_is_incorrect():
         expected_receipt_ids=[],
     )
     trace = make_trace(case, answer=f"No results. Receipt ID: {RECEIPT_ID}")
+
+    assert not score_case(case, trace, {RECEIPT_ID}).answer_correct
+
+
+def test_no_match_saying_not_found_with_receipt_id_still_fails():
+    case = make_case(
+        id="nonexistent-001",
+        expected_answer_value="no matching receipt",
+        expected_receipt_ids=[],
+    )
+    trace = make_trace(
+        case,
+        answer=f"The item was not found. Closest receipt: {RECEIPT_ID}",
+    )
 
     assert not score_case(case, trace, {RECEIPT_ID}).answer_correct
 
@@ -132,10 +172,26 @@ def test_unanswerable_refusal_accepts_unavailable_paraphrase_but_keeps_route_mis
     assert score.citation_correct
 
 
+def test_unanswerable_refusal_accepts_no_receipt_support_without_amount():
+    case = make_case(
+        expected_answer_value="UNANSWERABLE: the information is outside receipt data",
+        expected_receipt_ids=[],
+    )
+    trace = make_trace(case, answer="No saved receipt supports it.")
+
+    assert score_case(case, trace, {RECEIPT_ID}).answer_correct
+
+
 @pytest.mark.parametrize(("answer", "expected"), [
     ("I can't determine a specific amount because receipt dates are unavailable.", True),
     ("No spending data is available for 2025.", True),
     ("I cannot determine January spending, but the total was Rp 500.", False),
+    ("I cannot determine it, but I spent five hundred dollars.", False),
+    (
+        "I need to first see your past spending records. Could you please provide "
+        "your past monthly spending details?",
+        False,
+    ),
 ])
 def test_unanswerable_refusal_requires_unavailable_information_and_no_amount(
     answer,

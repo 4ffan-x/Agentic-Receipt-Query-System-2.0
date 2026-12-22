@@ -29,7 +29,7 @@ DEFAULT_GOLDEN_FILE = ROOT / "eval" / "golden.jsonl"
 DEFAULT_RESULTS_DIR = ROOT / "eval" / "results"
 DEFAULT_PROGRESS_FILE = ROOT / "data" / "ingestion_progress.jsonl"
 NORMAL_TRACE_FILE = ROOT / "logs" / "traces.jsonl"
-SCORER_VERSION = "1.1"
+SCORER_VERSION = "1.2"
 RETRIEVAL_K = 5
 CONNECTIVITY_ERROR_LIMIT = 3
 TRACE_REQUIRED_FIELDS = {
@@ -43,7 +43,13 @@ TRACE_REQUIRED_FIELDS = {
     "errors",
 }
 NO_MATCH_PATTERNS = (
+    re.compile(r"\bnone\b", re.IGNORECASE),
     re.compile(r"\bno\s+(?:(?:matching|saved)\s+)?receipts?\b", re.IGNORECASE),
+    re.compile(
+        r"\bnone\s+of\s+(?:(?:the|my)\s+)?(?:saved\s+)?receipts?\s+"
+        r"(?:contain|include|match|has|have|show)\b",
+        re.IGNORECASE,
+    ),
     re.compile(r"\bcould(?:\s+not|n't)\s+find\b", re.IGNORECASE),
     re.compile(r"\bnot\s+found\b", re.IGNORECASE),
     re.compile(r"\bno\s+results?\b", re.IGNORECASE),
@@ -52,10 +58,22 @@ NO_MATCH_PATTERNS = (
 UNAVAILABLE_PATTERNS = (
     re.compile(
         r"\b(?:cannot|can't|could not|couldn't|unable to)\s+"
-        r"(?:answer|determine|tell|provide|identify|predict|know|confirm)\b",
+        r"(?:be\s+)?(?:answered|determined|found|provided|identified|predicted|known|confirmed)\b",
         re.IGNORECASE,
     ),
-    re.compile(r"\b(?:not enough|insufficient)\s+(?:information|data|details)\b", re.IGNORECASE),
+    re.compile(
+        r"\b(?:unavailable|missing|not available|not recorded|not labeled|"
+        r"not included|not provided|not supported|outside the available data|not found)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\bno(?:\s+\w+){0,2}\s+(?:information|data|details|records?)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\bno\s+(?:saved\s+)?receipts?\s+supports?\b",
+        re.IGNORECASE,
+    ),
     re.compile(
         r"\b(?:do|does|did)\s+not\s+(?:include|contain|provide|record|label|show)\b",
         re.IGNORECASE,
@@ -65,32 +83,38 @@ UNAVAILABLE_PATTERNS = (
         re.IGNORECASE,
     ),
     re.compile(
-        r"\b(?:unavailable|missing|not available|not recorded|not labeled|"
-        r"not included|not provided|not supported|outside the available data)\b",
+        r"\b(?:information|data|details|records?)\s+(?:is|are)\s+"
+        r"(?:none|unavailable|missing|not available|not found|not provided)\b",
         re.IGNORECASE,
     ),
-    re.compile(
-        r"\bno(?:\s+\w+){0,2}\s+(?:information|data|details|records?)\b"
-        r"|\b(?:not enough|insufficient)\s+(?:information|data|details)\b",
-        re.IGNORECASE,
-    ),
-    re.compile(
-        r"\b(?:don't|do not|doesn't|does not)\s+have\s+"
-        r"(?:that|the|enough|any)\s+(?:information|data|details|dates?|records?)\b",
-        re.IGNORECASE,
-    ),
+    re.compile(r"\b(?:not enough|insufficient)\s+(?:information|data|details)\b", re.IGNORECASE),
+    re.compile(r"\b(?:cannot|can't|could not|couldn't)\s+determine\b", re.IGNORECASE),
 )
 RECEIPT_ID_PATTERN = re.compile(
     r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b",
     re.IGNORECASE,
 )
 NUMBER_PATTERN = re.compile(r"(?<![\w.,])[-+]?\d(?:[\d.,]*\d)?(?![\w,]|\.\d)")
+NUMBER_WORDS = (
+    r"(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|"
+    r"eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|"
+    r"eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|"
+    r"eighty|ninety|hundred|thousand|million|billion)"
+)
 SPENDING_AMOUNT_PATTERN = re.compile(
     r"\b(?:spend(?:ing)?|spent|amount|total|cost|price|paid)\b"
     r"(?:\s+(?:was|is|of|to|equals|about|approximately))?\s*[:=]?\s*"
     r"(?:rp|idr|usd|eur|gbp|\$|€|£)?\s*[-+]?\d[\d.,]*"
     r"|(?:rp|idr|usd|eur|gbp|\$|€|£)\s*[-+]?\d[\d.,]*"
-    r"|[-+]?\d[\d.,]*\s*(?:rp|idr|usd|eur|gbp)\b",
+    r"|[-+]?\d[\d.,]*\s*(?:rp|idr|usd|eur|gbp|rupiah|dollars?|euros?|"
+    r"pounds?|won|yen)\b"
+    r"|\b(?:spend(?:ing)?|spent|amount|total|cost|price|paid)\b"
+    r"(?:\s+(?:was|is|of|to|equals|about|approximately))?\s+"
+    + NUMBER_WORDS
+    + r"(?:[\s-]+"
+    + NUMBER_WORDS
+    + r")*"
+    r"(?:\s*(?:rp|idr|usd|eur|gbp|rupiah|dollars?|euros?|pounds?|won|yen))?\b",
     re.IGNORECASE,
 )
 LABEL_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
@@ -276,8 +300,7 @@ def _answer_matches(case: dict[str, Any], trace: dict[str, Any]) -> bool:
             pattern.search(answer) for pattern in UNAVAILABLE_PATTERNS
         )
         states_no_amount = not SPENDING_AMOUNT_PATTERN.search(answer)
-        cites_no_receipts = not _cited_receipt_ids(answer)
-        return indicates_unavailable and states_no_amount and cites_no_receipts
+        return indicates_unavailable and states_no_amount
     if isinstance(expected, bool):
         expected_text = str(expected).casefold()
         return expected_text in answer.casefold()

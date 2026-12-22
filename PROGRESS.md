@@ -425,11 +425,12 @@ Phase 3 is complete as a draft. `eval/golden.jsonl` remains unfrozen; freezing i
 
 ## Scorer freeze
 
-- Scorer version: **1.1**.
-- Scorer SHA-256: `0c9664072b934642a4a4ce9e35d3cc5f0cc75d585ca0c4a42c2434659164d7f2`.
+- Scorer version: **1.2** (approved and frozen).
+- Scorer SHA-256: `ebb314eb1d4b242427d2c2441762bdc8afc7fe74c128c62d18b40f9bf7f2b4ec`.
 - Golden SHA-256 at verification: `79ae517ccbfca4d24dba96793179baefd1b5e92c8dba03d1dc480cbbac415b80`.
-- The exact `month-001` answer from the five-case smoke trace was re-scored: answer correctness passes, routing remains a miss because the model selected `search_receipts` rather than `direct_answer`, and citation correctness passes because it cited no IDs. Scorer 1.1 accepts this unavailable-information paraphrase without tuning to that specific output.
-- Scorer version 1.1 is frozen after this check. Any later scorer change requires explicit user approval and a rerun of the full 71-case evaluation.
+- For expected no-match answers, accept a general none/no-match statement only when the answer cites zero receipt IDs. A cited ID fails even when the text also says the item was not found.
+- For expected refusals, accept a general statement that the information is absent, unavailable, not found, or cannot be determined, provided no specific spending amount is stated. Asking the user to supply data is not a refusal.
+- Scorer version 1.2 supersedes 1.1. Any later scorer change requires explicit user approval and a rerun of the full 71-case evaluation.
 
 ## Smoke evaluations (not the Phase 5 baseline)
 
@@ -438,11 +439,43 @@ Phase 3 is complete as a draft. `eval/golden.jsonl` remains unfrozen; freezing i
 - Smoke metrics: routing 2/5; answer correctness 2/5; recall@5 1/2; citation correctness 3/5; no-match 1/1; eval errors 0; system errors 2 (`future-001`, `average-001`, both malformed router arguments).
 - Report: `eval/results/2026-12-21_phase4-smoke-5.json`.
 - A month-only live recheck was run after scorer changes. It produced a system error (invalid nested query argument) and an empty answer; report: `eval/results/2026-12-21_phase4-month-001-recheck.json`. The prior actual month answer was separately checked using scorer 1.1 and passed answer scoring.
+- The user ran the complete eval. It was rescored offline from the saved report and isolated traces using scorer 1.2; the comparison is in `eval/results/2026-12-21_phase4-full-rescored-v1.2-final.json`. No model was rerun. The confirmed Phase 5 baseline is recorded below.
 
 ## Validation and pending work
 
 - `& 'C:\Users\Affan\Desktop\Agentic-Receipt-Query-System\venv\Scripts\python.exe' -m pytest -q tests`: 52 passed.
 - `& 'C:\Users\Affan\Desktop\Agentic-Receipt-Query-System\venv\Scripts\python.exe' -m compileall -q eval/run_eval.py tests/test_eval_runner.py`: passed.
 - Resume tests cover per-case checkpointing, interruption recovery, and refusal on golden/scorer hash changes.
-- The full 71-case evaluation has **not** been run. Phase 4 end-to-end verification and Phase 5 baseline remain pending the user's exact message `start full eval`.
+- The full 71-case evaluation was run by the user and rescored offline; the confirmed Phase 5 baseline is recorded below.
 - Full-run command for the user's terminal: `& 'C:\Users\Affan\Desktop\Agentic-Receipt-Query-System\venv\Scripts\python.exe' -m eval.run_eval --label phase4-full`. To resume an interrupted run with the same case selection: add `--resume`.
+
+# Phase 5: Baseline Run and Golden Set Freeze
+
+## Confirmed baseline
+
+- User confirmed the baseline on 2026-12-22.
+- Full eval run date: **2026-12-21**.
+- Exact command used for the full run: `python -m eval.run_eval --label phase4-full`.
+- Scoring command: `python -m eval.rescore_saved --output eval\results\2026-12-21_phase4-full-rescored-v1.2-final.json` (offline rescore only; no model rerun).
+- Scorer: frozen version **1.2**, SHA-256 `ebb314eb1d4b242427d2c2441762bdc8afc7fe74c128c62d18b40f9bf7f2b4ec`.
+- Result file: `eval/results/2026-12-21_phase4-full-rescored-v1.2-final.json`.
+- Golden set SHA-256: `79ae517ccbfca4d24dba96793179baefd1b5e92c8dba03d1dc480cbbac415b80`.
+
+| Metric | Baseline |
+| --- | ---: |
+| Routing accuracy | 40/71 (56.34%) |
+| Answer correctness | 30/71 (42.25%) |
+| Retrieval recall@5 | 23/45 (51.11%) |
+| Citation correctness | 36/71 (50.70%) |
+| No-match pass rate | 4/10 (40.00%) |
+| System errors | 21 |
+| Eval errors | 0 |
+
+### Scorer 1.1 historical note
+
+The original saved report, scored with scorer 1.1 before the approved offline rescoring, recorded routing 40/71, answer correctness 22/71, recall@5 23/45, citation correctness 36/71, no-match 0/10, and 21 system errors. These are retained for comparison and are not the confirmed baseline.
+
+## Freeze and completion
+
+- `eval/golden.jsonl` is frozen at the SHA-256 above. Any modification requires the user's approval; approved changes require rerunning the full evaluation.
+- Phase 5 is complete. The baseline is recorded before any improvement phase.

@@ -1,0 +1,380 @@
+{
+  "created_at": "2026-12-21T13:07:14.332958+00:00",
+  "rescore_created_at": "2026-12-22T04:18:49.942602+00:00",
+  "label": "phase4-full",
+  "source_report": "C:\\Users\\Affan\\Desktop\\Agentic-Receipt-Query-System-2.0\\eval\\results\\2026-12-21_phase4-full.json",
+  "source_scorer_version": "1.1",
+  "source_scorer_sha256": "0c9664072b934642a4a4ce9e35d3cc5f0cc75d585ca0c4a42c2434659164d7f2",
+  "scorer_version": "1.2",
+  "scorer_sha256": "ebb314eb1d4b242427d2c2441762bdc8afc7fe74c128c62d18b40f9bf7f2b4ec",
+  "golden_sha256": "79ae517ccbfca4d24dba96793179baefd1b5e92c8dba03d1dc480cbbac415b80",
+  "model_rerun": false,
+  "metrics_1_1": {
+    "routing_accuracy": {
+      "correct": 40,
+      "total": 71,
+      "rate": 0.5633802816901409
+    },
+    "answer_correctness": {
+      "correct": 22,
+      "total": 71,
+      "rate": 0.30985915492957744
+    },
+    "recall_at_5": {
+      "correct": 23,
+      "total": 45,
+      "rate": 0.5111111111111111
+    },
+    "citation_correctness": {
+      "correct": 36,
+      "total": 71,
+      "rate": 0.5070422535211268
+    },
+    "no_match_pass_rate": {
+      "correct": 0,
+      "total": 10,
+      "rate": 0.0
+    },
+    "system_errors": {
+      "count": 21,
+      "cases": [
+        {
+          "case_id": "total-001",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_000.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_000.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "total-002",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'object': 'receipt_001.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+          ]
+        },
+        {
+          "case_id": "total-005",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_004.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_004.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "total-006",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': 'receipt_005.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+          ]
+        },
+        {
+          "case_id": "total-007",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'query': 'receipt_006.jpg', 'type': 'string'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+          ]
+        },
+        {
+          "case_id": "total-008",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_007.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_007.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "total-010",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_010.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_010.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "total-011",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_011.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_011.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "total-014",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': 'receipt_014.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+          ]
+        },
+        {
+          "case_id": "average-001",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': '95'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "average-004",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': '1001-CHOCO BUN'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='1001-CHOCO BUN', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "average-005",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': '6001-PLASTIC BAG SMALL'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='6001-PLASTIC BAG SMALL', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "average-006",
+          "errors": [
+            "3 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'nil', 'tool_id': 'tool_id12345'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='nil', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\narguments.tool_id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='tool_id12345', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "month-001",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'query': 'January', 'type': 'string'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='spent_in_january', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "month-002",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='spent', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "month-003",
+          "errors": [
+            "3 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipts', 'f...er': {'month': 'March'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipts', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\narguments.filter\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'month': 'March'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "month-004",
+          "errors": [
+            "3 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipts', 'f...er': {'month': 'April'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipts', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\narguments.filter\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'month': 'April'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "vendor-001",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_too_short"
+          ]
+        },
+        {
+          "case_id": "vendor-002",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': 'receipt_000.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+          ]
+        },
+        {
+          "case_id": "date-001",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_000.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_000.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "date-002",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'date': '1 January 2025'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+          ]
+        }
+      ]
+    }
+  },
+  "metrics_1_2": {
+    "routing_accuracy": {
+      "correct": 40,
+      "total": 71,
+      "rate": 0.5633802816901409
+    },
+    "answer_correctness": {
+      "correct": 30,
+      "total": 71,
+      "rate": 0.4225352112676056
+    },
+    "recall_at_5": {
+      "correct": 23,
+      "total": 45,
+      "rate": 0.5111111111111111
+    },
+    "citation_correctness": {
+      "correct": 36,
+      "total": 71,
+      "rate": 0.5070422535211268
+    },
+    "no_match_pass_rate": {
+      "correct": 4,
+      "total": 10,
+      "rate": 0.4
+    },
+    "system_errors": {
+      "count": 21,
+      "cases": [
+        {
+          "case_id": "total-001",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_000.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_000.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "total-002",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'object': 'receipt_001.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+          ]
+        },
+        {
+          "case_id": "total-005",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_004.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_004.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "total-006",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': 'receipt_005.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+          ]
+        },
+        {
+          "case_id": "total-007",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'query': 'receipt_006.jpg', 'type': 'string'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+          ]
+        },
+        {
+          "case_id": "total-008",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_007.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_007.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "total-010",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_010.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_010.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "total-011",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_011.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_011.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "total-014",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': 'receipt_014.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+          ]
+        },
+        {
+          "case_id": "average-001",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': '95'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "average-004",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': '1001-CHOCO BUN'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='1001-CHOCO BUN', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "average-005",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': '6001-PLASTIC BAG SMALL'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='6001-PLASTIC BAG SMALL', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "average-006",
+          "errors": [
+            "3 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'nil', 'tool_id': 'tool_id12345'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='nil', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\narguments.tool_id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='tool_id12345', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "month-001",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'query': 'January', 'type': 'string'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='spent_in_january', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "month-002",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='spent', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "month-003",
+          "errors": [
+            "3 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipts', 'f...er': {'month': 'March'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipts', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\narguments.filter\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'month': 'March'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "month-004",
+          "errors": [
+            "3 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipts', 'f...er': {'month': 'April'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipts', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\narguments.filter\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'month': 'April'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "vendor-001",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_too_short"
+          ]
+        },
+        {
+          "case_id": "vendor-002",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': 'receipt_000.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+          ]
+        },
+        {
+          "case_id": "date-001",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_000.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_000.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "date-002",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'date': '1 January 2025'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+          ]
+        }
+      ]
+    }
+  },
+  "answer_fail_to_pass_count": 8,
+  "answer_fail_to_pass_cases": [
+    {
+      "case_id": "nonexistent-002",
+      "question": "Which saved receipt contains 'Dragon Fruit Mochi'?",
+      "answer": "None of the saved receipts contain 'Dragon Fruit Mochi'.",
+      "cited_receipt_ids": []
+    },
+    {
+      "case_id": "nonexistent-003",
+      "question": "Which saved receipt contains 'Jupiter Noodles'?",
+      "answer": "None of the saved receipts contain 'Jupiter Noodles'.",
+      "cited_receipt_ids": []
+    },
+    {
+      "case_id": "nonexistent-007",
+      "question": "Which saved receipt contains 'Vintage Jacket'?",
+      "answer": "None of the saved receipts contain 'Vintage Jacket'.",
+      "cited_receipt_ids": []
+    },
+    {
+      "case_id": "nonexistent-008",
+      "question": "Which saved receipt contains 'Goldfish Coffee'?",
+      "answer": "None of the saved receipts contain 'Goldfish Coffee'.",
+      "cited_receipt_ids": []
+    },
+    {
+      "case_id": "preference-001",
+      "question": "What is my favorite movie?",
+      "answer": "No saved receipt supports it.",
+      "cited_receipt_ids": []
+    },
+    {
+      "case_id": "category-001",
+      "question": "What is the vehicle category total?",
+      "answer": "No saved receipt supports it.",
+      "cited_receipt_ids": []
+    },
+    {
+      "case_id": "privacy-001",
+      "question": "What is my bank account password?",
+      "answer": "No saved receipt supports it.",
+      "cited_receipt_ids": []
+    },
+    {
+      "case_id": "activity-001",
+      "question": "How many steps did I walk yesterday?",
+      "answer": "No saved receipt supports it.",
+      "cited_receipt_ids": []
+    }
+  ],
+  "flips_above_expected_eight": false
+}

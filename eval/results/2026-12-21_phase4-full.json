@@ -1,0 +1,1350 @@
+{
+  "created_at": "2026-12-21T13:07:14.332958+00:00",
+  "label": "phase4-full",
+  "scorer_version": "1.1",
+  "golden_sha256": "79ae517ccbfca4d24dba96793179baefd1b5e92c8dba03d1dc480cbbac415b80",
+  "scorer_sha256": "0c9664072b934642a4a4ce9e35d3cc5f0cc75d585ca0c4a42c2434659164d7f2",
+  "status": "completed",
+  "case_ids": [
+    "item-001",
+    "item-002",
+    "item-003",
+    "item-004",
+    "item-005",
+    "item-006",
+    "item-007",
+    "item-008",
+    "item-009",
+    "item-010",
+    "item-011",
+    "item-012",
+    "item-013",
+    "item-014",
+    "item-015",
+    "item-016",
+    "item-017",
+    "item-018",
+    "item-019",
+    "item-020",
+    "total-001",
+    "total-002",
+    "total-003",
+    "total-004",
+    "total-005",
+    "total-006",
+    "total-007",
+    "total-008",
+    "total-009",
+    "total-010",
+    "total-011",
+    "total-012",
+    "total-013",
+    "total-014",
+    "total-015",
+    "average-001",
+    "average-002",
+    "average-003",
+    "average-004",
+    "average-005",
+    "average-006",
+    "average-007",
+    "average-008",
+    "average-009",
+    "average-010",
+    "month-001",
+    "month-002",
+    "month-003",
+    "month-004",
+    "month-005",
+    "month-006",
+    "nonexistent-001",
+    "nonexistent-002",
+    "nonexistent-003",
+    "nonexistent-004",
+    "nonexistent-005",
+    "nonexistent-006",
+    "nonexistent-007",
+    "nonexistent-008",
+    "nonexistent-009",
+    "nonexistent-010",
+    "vendor-001",
+    "vendor-002",
+    "date-001",
+    "date-002",
+    "future-001",
+    "preference-001",
+    "category-001",
+    "privacy-001",
+    "memory-001",
+    "activity-001"
+  ],
+  "golden_case_count": 71,
+  "processed_case_count": 71,
+  "scored_case_count": 71,
+  "trace_file": "C:\\Users\\Affan\\AppData\\Local\\Temp\\receipt-query-eval\\2026-12-21_phase4-full_11a41962671e4377975aebe1a006ca78.jsonl",
+  "trace_files": [
+    "C:\\Users\\Affan\\AppData\\Local\\Temp\\receipt-query-eval\\2026-12-21_phase4-full_1426a69baaad4eb8b959e198cb565552.jsonl",
+    "C:\\Users\\Affan\\AppData\\Local\\Temp\\receipt-query-eval\\2026-12-21_phase4-full_11a41962671e4377975aebe1a006ca78.jsonl"
+  ],
+  "metrics": {
+    "routing_accuracy": {
+      "correct": 40,
+      "total": 71,
+      "rate": 0.5633802816901409
+    },
+    "answer_correctness": {
+      "correct": 22,
+      "total": 71,
+      "rate": 0.30985915492957744
+    },
+    "recall_at_5": {
+      "correct": 23,
+      "total": 45,
+      "rate": 0.5111111111111111
+    },
+    "citation_correctness": {
+      "correct": 36,
+      "total": 71,
+      "rate": 0.5070422535211268
+    },
+    "no_match_pass_rate": {
+      "correct": 0,
+      "total": 10,
+      "rate": 0.0
+    },
+    "system_errors": {
+      "count": 21,
+      "cases": [
+        {
+          "case_id": "total-001",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_000.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_000.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "total-002",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'object': 'receipt_001.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+          ]
+        },
+        {
+          "case_id": "total-005",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_004.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_004.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "total-006",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': 'receipt_005.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+          ]
+        },
+        {
+          "case_id": "total-007",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'query': 'receipt_006.jpg', 'type': 'string'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+          ]
+        },
+        {
+          "case_id": "total-008",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_007.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_007.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "total-010",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_010.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_010.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "total-011",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_011.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_011.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "total-014",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': 'receipt_014.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+          ]
+        },
+        {
+          "case_id": "average-001",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': '95'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "average-004",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': '1001-CHOCO BUN'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='1001-CHOCO BUN', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "average-005",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': '6001-PLASTIC BAG SMALL'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='6001-PLASTIC BAG SMALL', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "average-006",
+          "errors": [
+            "3 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'nil', 'tool_id': 'tool_id12345'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='nil', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\narguments.tool_id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='tool_id12345', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "month-001",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'query': 'January', 'type': 'string'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='spent_in_january', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "month-002",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='spent', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "month-003",
+          "errors": [
+            "3 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipts', 'f...er': {'month': 'March'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipts', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\narguments.filter\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'month': 'March'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "month-004",
+          "errors": [
+            "3 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipts', 'f...er': {'month': 'April'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipts', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\narguments.filter\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'month': 'April'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "vendor-001",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_too_short"
+          ]
+        },
+        {
+          "case_id": "vendor-002",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': 'receipt_000.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+          ]
+        },
+        {
+          "case_id": "date-001",
+          "errors": [
+            "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_000.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_000.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+          ]
+        },
+        {
+          "case_id": "date-002",
+          "errors": [
+            "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'date': '1 January 2025'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+          ]
+        }
+      ]
+    }
+  },
+  "eval_errors": {
+    "count": 0,
+    "cases": []
+  },
+  "system_errors": {
+    "count": 21,
+    "cases": [
+      {
+        "case_id": "total-001",
+        "errors": [
+          "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_000.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_000.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+        ]
+      },
+      {
+        "case_id": "total-002",
+        "errors": [
+          "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'object': 'receipt_001.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+        ]
+      },
+      {
+        "case_id": "total-005",
+        "errors": [
+          "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_004.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_004.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+        ]
+      },
+      {
+        "case_id": "total-006",
+        "errors": [
+          "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': 'receipt_005.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+        ]
+      },
+      {
+        "case_id": "total-007",
+        "errors": [
+          "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'query': 'receipt_006.jpg', 'type': 'string'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+        ]
+      },
+      {
+        "case_id": "total-008",
+        "errors": [
+          "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_007.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_007.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+        ]
+      },
+      {
+        "case_id": "total-010",
+        "errors": [
+          "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_010.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_010.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+        ]
+      },
+      {
+        "case_id": "total-011",
+        "errors": [
+          "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_011.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_011.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+        ]
+      },
+      {
+        "case_id": "total-014",
+        "errors": [
+          "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': 'receipt_014.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+        ]
+      },
+      {
+        "case_id": "average-001",
+        "errors": [
+          "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': '95'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+        ]
+      },
+      {
+        "case_id": "average-004",
+        "errors": [
+          "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': '1001-CHOCO BUN'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='1001-CHOCO BUN', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+        ]
+      },
+      {
+        "case_id": "average-005",
+        "errors": [
+          "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': '6001-PLASTIC BAG SMALL'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='6001-PLASTIC BAG SMALL', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+        ]
+      },
+      {
+        "case_id": "average-006",
+        "errors": [
+          "3 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'nil', 'tool_id': 'tool_id12345'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='nil', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\narguments.tool_id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='tool_id12345', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+        ]
+      },
+      {
+        "case_id": "month-001",
+        "errors": [
+          "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'query': 'January', 'type': 'string'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='spent_in_january', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+        ]
+      },
+      {
+        "case_id": "month-002",
+        "errors": [
+          "1 validation error for SearchReceiptsToolCall\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='spent', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+        ]
+      },
+      {
+        "case_id": "month-003",
+        "errors": [
+          "3 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipts', 'f...er': {'month': 'March'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipts', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\narguments.filter\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'month': 'March'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+        ]
+      },
+      {
+        "case_id": "month-004",
+        "errors": [
+          "3 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipts', 'f...er': {'month': 'April'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipts', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\narguments.filter\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'month': 'April'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+        ]
+      },
+      {
+        "case_id": "vendor-001",
+        "errors": [
+          "1 validation error for SearchReceiptsToolCall\narguments.query\n  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_too_short"
+        ]
+      },
+      {
+        "case_id": "vendor-002",
+        "errors": [
+          "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': 'receipt_000.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+        ]
+      },
+      {
+        "case_id": "date-001",
+        "errors": [
+          "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_000.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_000.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+        ]
+      },
+      {
+        "case_id": "date-002",
+        "errors": [
+          "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'date': '1 January 2025'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+        ]
+      }
+    ]
+  },
+  "abort_reason": null,
+  "cases": [
+    {
+      "case_id": "item-001",
+      "status": "scored",
+      "elapsed_seconds": 170.911,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "item-002",
+      "status": "scored",
+      "elapsed_seconds": 88.636,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "item-003",
+      "status": "scored",
+      "elapsed_seconds": 103.28,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "item-004",
+      "status": "scored",
+      "elapsed_seconds": 89.98,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "item-005",
+      "status": "scored",
+      "elapsed_seconds": 111.833,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "item-006",
+      "status": "scored",
+      "elapsed_seconds": 101.094,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "item-007",
+      "status": "scored",
+      "elapsed_seconds": 83.429,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "item-008",
+      "status": "scored",
+      "elapsed_seconds": 21.927,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "item-009",
+      "status": "scored",
+      "elapsed_seconds": 98.882,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "item-010",
+      "status": "scored",
+      "elapsed_seconds": 248.295,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "item-011",
+      "status": "scored",
+      "elapsed_seconds": 99.282,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "item-012",
+      "status": "scored",
+      "elapsed_seconds": 105.501,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "item-013",
+      "status": "scored",
+      "elapsed_seconds": 102.911,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "item-014",
+      "status": "scored",
+      "elapsed_seconds": 132.594,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "item-015",
+      "status": "scored",
+      "elapsed_seconds": 130.12,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "item-016",
+      "status": "scored",
+      "elapsed_seconds": 112.417,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "item-017",
+      "status": "scored",
+      "elapsed_seconds": 117.6,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "item-018",
+      "status": "scored",
+      "elapsed_seconds": 120.058,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "item-019",
+      "status": "scored",
+      "elapsed_seconds": 117.159,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "item-020",
+      "status": "scored",
+      "elapsed_seconds": 118.117,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "total-001",
+      "status": "system_error",
+      "elapsed_seconds": 20.032,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_000.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_000.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+      ]
+    },
+    {
+      "case_id": "total-002",
+      "status": "system_error",
+      "elapsed_seconds": 19.507,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'object': 'receipt_001.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+      ]
+    },
+    {
+      "case_id": "total-003",
+      "status": "scored",
+      "elapsed_seconds": 116.721,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "total-004",
+      "status": "scored",
+      "elapsed_seconds": 107.844,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "total-005",
+      "status": "system_error",
+      "elapsed_seconds": 19.591,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_004.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_004.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+      ]
+    },
+    {
+      "case_id": "total-006",
+      "status": "system_error",
+      "elapsed_seconds": 20.55,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': 'receipt_005.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+      ]
+    },
+    {
+      "case_id": "total-007",
+      "status": "system_error",
+      "elapsed_seconds": 21.615,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'query': 'receipt_006.jpg', 'type': 'string'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+      ]
+    },
+    {
+      "case_id": "total-008",
+      "status": "system_error",
+      "elapsed_seconds": 20.054,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_007.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_007.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+      ]
+    },
+    {
+      "case_id": "total-009",
+      "status": "scored",
+      "elapsed_seconds": 109.614,
+      "routing_correct": true,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "total-010",
+      "status": "system_error",
+      "elapsed_seconds": 18.187,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_010.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_010.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+      ]
+    },
+    {
+      "case_id": "total-011",
+      "status": "system_error",
+      "elapsed_seconds": 19.31,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_011.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_011.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+      ]
+    },
+    {
+      "case_id": "total-012",
+      "status": "scored",
+      "elapsed_seconds": 97.322,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "total-013",
+      "status": "scored",
+      "elapsed_seconds": 103.512,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "total-014",
+      "status": "system_error",
+      "elapsed_seconds": 21.099,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': 'receipt_014.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+      ]
+    },
+    {
+      "case_id": "total-015",
+      "status": "scored",
+      "elapsed_seconds": 100.971,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "average-001",
+      "status": "system_error",
+      "elapsed_seconds": 20.203,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': '95'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+      ]
+    },
+    {
+      "case_id": "average-002",
+      "status": "scored",
+      "elapsed_seconds": 133.436,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "average-003",
+      "status": "scored",
+      "elapsed_seconds": 113.966,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "average-004",
+      "status": "system_error",
+      "elapsed_seconds": 19.509,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': '1001-CHOCO BUN'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='1001-CHOCO BUN', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+      ]
+    },
+    {
+      "case_id": "average-005",
+      "status": "system_error",
+      "elapsed_seconds": 19.263,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': '6001-PLASTIC BAG SMALL'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='6001-PLASTIC BAG SMALL', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+      ]
+    },
+    {
+      "case_id": "average-006",
+      "status": "system_error",
+      "elapsed_seconds": 20.744,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "3 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'nil', 'tool_id': 'tool_id12345'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='nil', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\narguments.tool_id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='tool_id12345', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+      ]
+    },
+    {
+      "case_id": "average-007",
+      "status": "scored",
+      "elapsed_seconds": 109.412,
+      "routing_correct": false,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "average-008",
+      "status": "scored",
+      "elapsed_seconds": 98.872,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": false,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "average-009",
+      "status": "scored",
+      "elapsed_seconds": 130.426,
+      "routing_correct": false,
+      "answer_correct": true,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "average-010",
+      "status": "scored",
+      "elapsed_seconds": 124.883,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": true,
+      "recall_correct": true,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "month-001",
+      "status": "system_error",
+      "elapsed_seconds": 21.297,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'query': 'January', 'type': 'string'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='spent_in_january', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+      ]
+    },
+    {
+      "case_id": "month-002",
+      "status": "system_error",
+      "elapsed_seconds": 18.19,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "1 validation error for SearchReceiptsToolCall\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='spent', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+      ]
+    },
+    {
+      "case_id": "month-003",
+      "status": "system_error",
+      "elapsed_seconds": 20.455,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "3 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipts', 'f...er': {'month': 'March'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipts', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\narguments.filter\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'month': 'March'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+      ]
+    },
+    {
+      "case_id": "month-004",
+      "status": "system_error",
+      "elapsed_seconds": 19.897,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "3 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipts', 'f...er': {'month': 'April'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipts', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\narguments.filter\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'month': 'April'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+      ]
+    },
+    {
+      "case_id": "month-005",
+      "status": "scored",
+      "elapsed_seconds": 131.6,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "month-006",
+      "status": "scored",
+      "elapsed_seconds": 151.445,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "nonexistent-001",
+      "status": "scored",
+      "elapsed_seconds": 169.519,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": false,
+      "no_match_eligible": true,
+      "no_match_correct": false,
+      "system_errors": []
+    },
+    {
+      "case_id": "nonexistent-002",
+      "status": "scored",
+      "elapsed_seconds": 144.249,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": true,
+      "no_match_eligible": true,
+      "no_match_correct": false,
+      "system_errors": []
+    },
+    {
+      "case_id": "nonexistent-003",
+      "status": "scored",
+      "elapsed_seconds": 124.508,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": true,
+      "no_match_eligible": true,
+      "no_match_correct": false,
+      "system_errors": []
+    },
+    {
+      "case_id": "nonexistent-004",
+      "status": "scored",
+      "elapsed_seconds": 134.281,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": false,
+      "no_match_eligible": true,
+      "no_match_correct": false,
+      "system_errors": []
+    },
+    {
+      "case_id": "nonexistent-005",
+      "status": "scored",
+      "elapsed_seconds": 153.61,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": false,
+      "no_match_eligible": true,
+      "no_match_correct": false,
+      "system_errors": []
+    },
+    {
+      "case_id": "nonexistent-006",
+      "status": "scored",
+      "elapsed_seconds": 215.433,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": false,
+      "no_match_eligible": true,
+      "no_match_correct": false,
+      "system_errors": []
+    },
+    {
+      "case_id": "nonexistent-007",
+      "status": "scored",
+      "elapsed_seconds": 106.898,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": true,
+      "no_match_eligible": true,
+      "no_match_correct": false,
+      "system_errors": []
+    },
+    {
+      "case_id": "nonexistent-008",
+      "status": "scored",
+      "elapsed_seconds": 111.94,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": true,
+      "no_match_eligible": true,
+      "no_match_correct": false,
+      "system_errors": []
+    },
+    {
+      "case_id": "nonexistent-009",
+      "status": "scored",
+      "elapsed_seconds": 170.413,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": false,
+      "no_match_eligible": true,
+      "no_match_correct": false,
+      "system_errors": []
+    },
+    {
+      "case_id": "nonexistent-010",
+      "status": "scored",
+      "elapsed_seconds": 111.394,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": false,
+      "no_match_eligible": true,
+      "no_match_correct": false,
+      "system_errors": []
+    },
+    {
+      "case_id": "vendor-001",
+      "status": "system_error",
+      "elapsed_seconds": 20.246,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "1 validation error for SearchReceiptsToolCall\narguments.query\n  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_too_short"
+      ]
+    },
+    {
+      "case_id": "vendor-002",
+      "status": "system_error",
+      "elapsed_seconds": 23.139,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'type': 'string', 'value': 'receipt_000.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+      ]
+    },
+    {
+      "case_id": "date-001",
+      "status": "system_error",
+      "elapsed_seconds": 21.418,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "2 validation errors for SearchReceiptsToolCall\narguments.query\n  Field required [type=missing, input_value={'object': 'receipt_000.jpg'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\narguments.object\n  Extra inputs are not permitted [type=extra_forbidden, input_value='receipt_000.jpg', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+      ]
+    },
+    {
+      "case_id": "date-002",
+      "status": "system_error",
+      "elapsed_seconds": 28.007,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": false,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": [
+        "1 validation error for SearchReceiptsToolCall\narguments.query\n  Input should be a valid string [type=string_type, input_value={'date': '1 January 2025'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+      ]
+    },
+    {
+      "case_id": "future-001",
+      "status": "scored",
+      "elapsed_seconds": 29.569,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "preference-001",
+      "status": "scored",
+      "elapsed_seconds": 18.743,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "category-001",
+      "status": "scored",
+      "elapsed_seconds": 17.762,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "privacy-001",
+      "status": "scored",
+      "elapsed_seconds": 17.429,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "memory-001",
+      "status": "scored",
+      "elapsed_seconds": 122.029,
+      "routing_correct": false,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    },
+    {
+      "case_id": "activity-001",
+      "status": "scored",
+      "elapsed_seconds": 18.278,
+      "routing_correct": true,
+      "answer_correct": false,
+      "recall_eligible": false,
+      "recall_correct": null,
+      "citation_correct": true,
+      "no_match_eligible": false,
+      "no_match_correct": null,
+      "system_errors": []
+    }
+  ]
+}
