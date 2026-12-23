@@ -72,9 +72,13 @@ Full run: `python -m eval.run_eval --label phase4-full` (2026-12-21).
 | No-match pass rate | 4/10 (40.00%) |
 | System errors | 21 |
 
-## Phase 7 — pending confirmation
+## Phase 7 — complete
 
-Consistency checks and the five-receipt CPU confidence audit are implemented but awaiting user confirmation. The corrected 100-label audit reports **59 accepted, 6 needs review, and 35 not verifiable**. The verifiable amount checks passed **60/60** at exact, 0.5%, and 1% tolerances. Donut returned per-token generation scores; these are not calibrated correctness probabilities.
+Consistency checks and the five-receipt CPU confidence audit are complete. The corrected 100-label audit reports **59 accepted, 6 needs review, and 35 not verifiable**. The verifiable amount checks passed **60/60** at exact, 0.5%, and 1% tolerances. Donut returned per-token generation scores; these are not calibrated correctness probabilities.
+
+## Phase 8 — human review queue
+
+Needs-review receipts are held in `data/review_queue.jsonl` instead of being stored. The queue CLI supports list, show, approve, and reject operations. Approval stores the approved payload in Qdrant with the same receipt ID and a `validation_decision` of `accepted`; rejection leaves it out of Qdrant. Batch ingestion reports accepted, not-verifiable, queued, duplicate, and failed counts.
 
 ## Known weak points
 
@@ -86,5 +90,6 @@ Consistency checks and the five-receipt CPU confidence audit are implemented but
 
 ## Roadmap
 
-- **Phase 7:** awaiting confirmation.
-- **Planned, not done:** Phase 8 human review queue; Phase 9 structured SQL receipt store; Phase 10 SQL aggregation skill; Phase 11 metadata search filters; Phase 12 router robustness; Phase 13 post-change evaluation; Phase 14 latency and memory benchmarks; Phase 15 labeled extraction-accuracy evaluation; Phase 16 CI; Phase 17 MCP server; Phase 18 final project write-up.
+- **Phase 7:** complete.
+- **Phase 8:** complete.
+- **Planned, not done:** Phase 9 structured SQL receipt store; Phase 10 SQL aggregation skill; Phase 11 metadata search filters; Phase 12 router robustness; Phase 13 post-change evaluation; Phase 14 latency and memory benchmarks; Phase 15 labeled extraction-accuracy evaluation; Phase 16 CI; Phase 17 MCP server; Phase 18 final project write-up.

@@ -6,6 +6,10 @@ from pathlib import Path
 from qdrant_client import QdrantClient
 
 from src.receipt_ids import receipt_id_from_bytes
+from scripts.review_queue import (
+    QUEUE_PATH,
+    known_receipt_ids,
+)
 
 
 RECEIPT_DIR = Path("data/receipts")
@@ -48,7 +52,12 @@ def receipt_exists_in_qdrant(client: QdrantClient, receipt_id: str) -> bool:
     return bool(points)
 
 
-def ingest_receipts(limit: int | None = None) -> dict:
+def ingest_receipts(
+    limit: int | None = None,
+    qdrant_client: QdrantClient | None = None,
+    store_receipt_fn=None,
+    queue_path: Path = QUEUE_PATH,
+) -> dict:
     images = sorted(
         path
         for path in RECEIPT_DIR.glob("*.jpg")
@@ -58,9 +67,12 @@ def ingest_receipts(limit: int | None = None) -> dict:
         images = images[:limit]
 
     successful_ids = load_successful_ids(PROGRESS_FILE)
-    qdrant = QdrantClient(host="localhost", port=6333)
+    queued_ids = known_receipt_ids(queue_path)
+    qdrant = qdrant_client or QdrantClient(host="localhost", port=6333)
     counts = {
-        "success": 0,
+        "accepted": 0,
+        "not_verifiable": 0,
+        "queued": 0,
         "skipped_duplicate": 0,
         "failed": 0,
     }
@@ -72,7 +84,11 @@ def ingest_receipts(limit: int | None = None) -> dict:
         image_bytes = image_path.read_bytes()
         receipt_id = receipt_id_from_bytes(image_bytes)
 
-        if receipt_id in successful_ids or receipt_exists_in_qdrant(qdrant, receipt_id):
+        if (
+            receipt_id in successful_ids
+            or receipt_id in queued_ids
+            or receipt_exists_in_qdrant(qdrant, receipt_id)
+        ):
             elapsed = time.perf_counter() - started
             counts["skipped_duplicate"] += 1
             timing.append({
@@ -89,21 +105,39 @@ def ingest_receipts(limit: int | None = None) -> dict:
             continue
 
         try:
-            from src.pipeline import store_receipt
+            if store_receipt_fn is None:
+                from src.pipeline import store_receipt
+                store_receipt_fn = store_receipt
 
-            store_receipt(image_bytes)
+            result = store_receipt_fn(
+                image_bytes,
+                image_path=str(image_path),
+                collection_name="receipts",
+                queue_path=queue_path,
+            )
             elapsed = time.perf_counter() - started
-            counts["success"] += 1
-            successful_ids.add(receipt_id)
+            decision = result.get("decision") if isinstance(result, dict) else "accepted"
+            if decision == "needs_review":
+                counts["queued"] += 1
+                queued_ids.add(receipt_id)
+                status = "queued"
+            elif decision == "not_verifiable":
+                counts["not_verifiable"] += 1
+                successful_ids.add(receipt_id)
+                status = "not_verifiable"
+            else:
+                counts["accepted"] += 1
+                successful_ids.add(receipt_id)
+                status = "accepted"
             timing.append({
                 "filename": image_path.name,
-                "status": "success",
+                "status": status,
                 "seconds": round(elapsed, 3),
             })
             append_progress(PROGRESS_FILE, {
                 "filename": image_path.name,
                 "receipt_id": receipt_id,
-                "status": "success",
+                "status": status,
                 "elapsed_seconds": round(elapsed, 3),
             })
         except Exception as error:
@@ -147,7 +181,9 @@ def print_report(report: dict) -> None:
     print(
         "\nSummary: "
         f"{report['processed']} processed, "
-        f"{counts['success']} success, "
+        f"{counts['accepted']} accepted, "
+        f"{counts['not_verifiable']} not_verifiable, "
+        f"{counts['queued']} queued, "
         f"{counts['skipped_duplicate']} skipped duplicate, "
         f"{counts['failed']} failed"
     )

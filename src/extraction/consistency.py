@@ -2,11 +2,17 @@
 
 from datetime import date, datetime
 from decimal import Decimal
+import re
+from typing import Any
 from typing import Literal
 
 from pydantic import BaseModel, Field
 
 from src.extraction.receipt_schema import NormalizedAmount
+from src.extraction.receipt_schema import (
+    DEFAULT_CURRENCY,
+    normalize_receipt_amounts,
+)
 
 CheckStatus = Literal["pass", "fail", "not_verifiable"]
 ReceiptDecision = Literal["accepted", "needs_review", "not_verifiable"]
@@ -59,6 +65,13 @@ class ReceiptConsistencyReport(BaseModel):
     decision: ReceiptDecision
     checks: list[ConsistencyCheck]
     total_review_flags: list[str] = Field(default_factory=list)
+
+
+class ParsedReceiptValidation(BaseModel):
+    decision: ReceiptDecision
+    report: ReceiptConsistencyReport
+    currency: str | None
+    normalized_values: dict[str, dict[str, Any]]
 
 
 def _check(
@@ -329,4 +342,190 @@ def evaluate_receipt(
         decision=decision,
         checks=checks,
         total_review_flags=total_flags,
+    )
+
+
+def _collect_amount_fields(
+    value: Any,
+    path: tuple[str, ...] = (),
+) -> dict[str, str]:
+    amounts: dict[str, str] = {}
+    if isinstance(value, dict):
+        for key, child in value.items():
+            key_text = str(key).casefold()
+            child_path = path + (str(key),)
+            if (
+                isinstance(child, str)
+                and child.strip()
+                and (
+                    "price" in key_text
+                    or key_text == "itemsubtotal"
+                    or any(
+                        marker in key_text
+                        for marker in ("discount", "voucher", "coupon", "rebate", "promo")
+                    )
+                )
+            ):
+                amounts[".".join(child_path)] = child
+            amounts.update(_collect_amount_fields(child, child_path))
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            amounts.update(_collect_amount_fields(child, path + (str(index),)))
+    return amounts
+
+
+def _find_amount(
+    fields: dict[str, NormalizedAmount],
+    section: str,
+    field_key: str,
+) -> NormalizedAmount | None:
+    prefix = f"{section}."
+    for path, amount in fields.items():
+        if path.startswith(prefix) and path.rsplit(".", 1)[-1].casefold() == field_key:
+            return amount
+    return None
+
+
+def _quantity_multiplier(value: Any) -> Decimal | None:
+    if value is None or value == "":
+        return Decimal("1")
+    if not isinstance(value, str):
+        value = str(value)
+    match = re.fullmatch(r"\s*[xX]?\s*(\d+(?:[.,]\d+)?)\s*[xX]?\s*", value)
+    if match is None:
+        return None
+    return Decimal(match.group(1).replace(",", "."))
+
+
+def _line_items(
+    menu: Any,
+    normalized: dict[str, NormalizedAmount],
+) -> list[NormalizedAmount]:
+    output: list[NormalizedAmount] = []
+
+    def visit(item: Any, path: str) -> None:
+        if not isinstance(item, dict):
+            return
+        price = normalized.get(f"{path}.price")
+        unit = normalized.get(f"{path}.unitprice")
+        if price is not None:
+            output.append(price)
+        elif unit is not None:
+            multiplier = _quantity_multiplier(item.get("cnt"))
+            if unit.amount is None or multiplier is None:
+                output.append(unit)
+            else:
+                output.append(
+                    NormalizedAmount(
+                        raw=unit.raw,
+                        amount=unit.amount * multiplier,
+                        currency=unit.currency,
+                        review_flags=unit.review_flags,
+                    )
+                )
+        nested = item.get("sub")
+        if isinstance(nested, dict):
+            visit(nested, f"{path}.sub")
+        elif isinstance(nested, list):
+            for index, child in enumerate(nested):
+                visit(child, f"{path}.sub.{index}")
+
+    if isinstance(menu, dict):
+        visit(menu, "menu")
+    elif isinstance(menu, list):
+        for index, item in enumerate(menu):
+            visit(item, f"menu.{index}")
+    return output
+
+
+def _menu_discount(
+    menu: Any,
+    normalized: dict[str, NormalizedAmount],
+) -> NormalizedAmount | None:
+    discounts: list[NormalizedAmount] = []
+
+    def visit(value: Any, path: str) -> None:
+        if isinstance(value, dict):
+            for key, child in value.items():
+                child_path = f"{path}.{key}"
+                if any(
+                    marker in str(key).casefold()
+                    for marker in ("discount", "voucher", "coupon", "rebate", "promo")
+                ):
+                    amount = normalized.get(child_path)
+                    if amount is not None:
+                        discounts.append(amount)
+                visit(child, child_path)
+        elif isinstance(value, list):
+            for index, child in enumerate(value):
+                visit(child, f"{path}.{index}")
+
+    visit(menu, "menu")
+    if not discounts:
+        return None
+    if any(discount.amount is None or discount.requires_review for discount in discounts):
+        flags = list(dict.fromkeys(
+            flag for discount in discounts for flag in discount.review_flags
+        ))
+        return NormalizedAmount(
+            raw="; ".join(discount.raw for discount in discounts),
+            amount=None,
+            currency=discounts[0].currency,
+            review_flags=flags,
+        )
+    return NormalizedAmount(
+        raw="; ".join(discount.raw for discount in discounts),
+        amount=sum(
+            (abs(discount.amount) for discount in discounts if discount.amount is not None),
+            Decimal("0"),
+        ),
+        currency=discounts[0].currency,
+    )
+
+
+def validate_parsed_receipt(
+    receipt_id: str,
+    parsed_json: dict[str, Any],
+    header_text: str = "",
+    today: date | None = None,
+    config: ConsistencyConfig | None = None,
+) -> ParsedReceiptValidation:
+    amount_fields = _collect_amount_fields(parsed_json)
+    normalized_receipt = normalize_receipt_amounts(
+        amount_fields,
+        header_text=header_text,
+        default_currency=DEFAULT_CURRENCY,
+    )
+    normalized: dict[str, NormalizedAmount] = normalized_receipt.amounts
+
+    total = _find_amount(normalized, "total", "total_price")
+    subtotal = _find_amount(normalized, "sub_total", "subtotal_price")
+    tax = _find_amount(normalized, "sub_total", "tax_price")
+    service = _find_amount(normalized, "sub_total", "service_price")
+    discount = _find_amount(normalized, "sub_total", "discount_price")
+    item_discount = discount or _menu_discount(parsed_json.get("menu"), normalized)
+    items = _line_items(parsed_json.get("menu"), normalized)
+
+    report = evaluate_receipt(
+        receipt_id=receipt_id,
+        total=total,
+        items=items,
+        subtotal=subtotal,
+        tax=tax,
+        service_charge=service,
+        discount=discount,
+        item_discount=item_discount,
+        receipt_date=None,
+        currency=normalized_receipt.currency or DEFAULT_CURRENCY,
+        config=config,
+        today=today,
+    )
+    return ParsedReceiptValidation(
+        decision=report.decision,
+        report=report,
+        currency=normalized_receipt.currency,
+        normalized_values={
+            path: amount.model_dump(mode="json")
+            for path, amount in normalized.items()
+        },
     )

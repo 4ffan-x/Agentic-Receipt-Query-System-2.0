@@ -559,3 +559,44 @@ Phase 6, including the approved receipt-level currency follow-up, was confirmed 
 - No runtime flow, Qdrant, Docker, `src/skills/schema.py`, frozen scorer, or golden-set content was changed. Phase 8 review-queue wiring is not included.
 
 Phase 7, including the approved discount-rule correction, was confirmed complete by the user on 2026-12-22.
+
+# Phase 8: Human Review Queue
+
+## Implementation
+
+- Added `scripts/review_queue.py` for persistent JSONL queue entries with `receipt_id`, image path, parsed output, normalized values, reason codes, Donut confidence scores, status, and timestamps.
+- Added the `list | show <receipt_id> | approve <receipt_id> | reject <receipt_id>` CLI. Approval stores the reviewed payload in Qdrant under the same receipt ID and adds `validation_decision=accepted`; rejection marks the entry rejected.
+- Updated `src/pipeline.py` so extraction follows Donut parse -> Phase 6 normalization -> Phase 7 consistency checks. `accepted` and `not_verifiable` receipts are stored; `needs_review` receipts are appended to the queue and are not stored.
+- Updated `scripts/ingest_receipts.py` to report accepted, not-verifiable, queued, skipped-duplicate, and failed counts. Pending or resolved queue entries prevent re-queueing.
+- No changes were made to skill schemas, the question-answering flow, the golden set, or the frozen scorer.
+
+## Phase 7 needs-review receipts
+
+The corrected 100-label audit has six needs-review receipts:
+
+- `receipt_000.jpg`: `AMBIGUOUS_CURRENCY`
+- `receipt_009.jpg`: `TOTAL_MISSING`
+- `receipt_037.jpg`: `TOTAL_MISSING`
+- `receipt_039.jpg`: `TOTAL_MISSING`
+- `receipt_057.jpg`: `TOTAL_MISSING`
+- `receipt_076.jpg`: `TOTAL_MISSING`
+
+Rule-fix verdict changes:
+
+- `receipt_026.jpg`: old `needs_review` -> new `accepted`
+- `receipt_031.jpg`: old `needs_review` -> new `accepted`
+- `receipt_033.jpg`: old `needs_review` -> new `accepted`
+- `receipt_061.jpg`: old `needs_review` -> new `not_verifiable`
+
+## Validation
+
+- Focused queue, ingest, and payload tests: 7 passed.
+- Full suite: **161 passed**.
+- `python -m compileall -q src scripts tests`: passed.
+- `git --no-pager diff --check`: passed.
+- Live Qdrant check: temporary `receipts_test` collection reached 3 points, was deleted, and did not exist afterward.
+- Real `receipts` collection remained at **101 points** before and after the live check.
+- Queue CLI smoke check: `python -m scripts.review_queue list` passed.
+- Review queue file: `data/review_queue.jsonl`; `data/` remains ignored.
+
+Phase 8 is complete.
