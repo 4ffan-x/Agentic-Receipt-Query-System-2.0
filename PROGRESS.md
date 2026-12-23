@@ -517,20 +517,21 @@ Phase 6, including the approved receipt-level currency follow-up, was confirmed 
 ## Corrected audit of the 100 labeled receipts
 
 - Command: `python -m scripts.audit_consistency`.
-- Decisions: **59 accepted, 6 needs_review, 35 not_verifiable**.
+- Decisions: **60 accepted, 5 needs_review, 35 not_verifiable** after excluding stray non-currency symbols.
 - Reason-code outcomes:
-  - `TOTAL_POSITIVE`: 94 pass; `TOTAL_MISSING`: 5 fail; one total is not verifiable because it carries `AMBIGUOUS_CURRENCY`.
-  - Item/subtotal checks: 60 pass, 36 `ITEMS_UNVERIFIABLE`, 2 `MALFORMED`, 1 `POSSIBLE_UNRECORDED_DISCOUNT`, and 1 `AMBIGUOUS_CURRENCY`. No item/subtotal mismatch remains.
+  - `TOTAL_POSITIVE`: 95 pass; `TOTAL_MISSING`: 5 fail.
+  - Item/subtotal checks: 61 pass, 36 `ITEMS_UNVERIFIABLE`, 2 `MALFORMED`, and 1 `POSSIBLE_UNRECORDED_DISCOUNT`. No item/subtotal mismatch remains.
   - `SUMMARY_UNVERIFIABLE`: 99; one summary check passed. No summary mismatch was observed.
   - `DATE_MISSING`: 100 not verifiable. No date was present in the labels.
-  - There were no non-positive total or implausible-date failures. The sole Phase 6 total-field flag was `AMBIGUOUS_CURRENCY` on `receipt_000.jpg`.
+  - There were no non-positive total, implausible-date, or Phase 6 total-field currency failures.
+  - Currency detection uses evidence only from total/subtotal and item `price`/`unitprice` fields plus explicit header text. `receipt_000.jpg` contains a stray `$` in OCR near `TOTAL DISC $ -60.000`; it is ignored because that text is not a currency-bearing amount field.
 - The four original item/subtotal failures were resolved as follows:
   - `receipt_026.jpg`: now passes at 138000 vs subtotal 138000. Its 4000 unit price with quantity 2 is counted as 8000 because no extended line price was recorded for that item.
   - `receipt_031.jpg`: now passes at 171000 minus the recorded discount magnitude 85500 = subtotal 85500.
   - `receipt_033.jpg`: now passes at 184500 minus the recorded discount magnitude 67000 = subtotal 117500.
   - `receipt_061.jpg`: now not verifiable, not failed. One discount remains raw and carries Phase 6 `MALFORMED` (`-2 600`); no cleanup or guessed value was applied.
 - One other over-subtotal receipt without a recorded discount is not verifiable with `POSSIBLE_UNRECORDED_DISCOUNT`.
-- Informational tolerance sweep: **60/60** receipts with verifiable amount checks passed at exact tolerance, **60/60** at 0.5%, and **60/60** at 1%. The tolerance policy was not tuned to these results.
+- Informational tolerance sweep: **61/61** receipts with verifiable amount checks passed at exact tolerance, **61/61** at 0.5%, and **61/61** at 1%. The tolerance policy was not tuned to these results.
 
 ## Donut generation confidence
 
@@ -572,9 +573,8 @@ Phase 7, including the approved discount-rule correction, was confirmed complete
 
 ## Phase 7 needs-review receipts
 
-The corrected 100-label audit has six needs-review receipts:
+The corrected 100-label audit has five needs-review receipts:
 
-- `receipt_000.jpg`: `AMBIGUOUS_CURRENCY`
 - `receipt_009.jpg`: `TOTAL_MISSING`
 - `receipt_037.jpg`: `TOTAL_MISSING`
 - `receipt_039.jpg`: `TOTAL_MISSING`
@@ -591,7 +591,7 @@ Rule-fix verdict changes:
 ## Validation
 
 - Focused queue, ingest, and payload tests: 7 passed.
-- Full suite: **161 passed**.
+- Full suite: **163 passed** after the restricted-currency regression tests.
 - `python -m compileall -q src scripts tests`: passed.
 - `git --no-pager diff --check`: passed.
 - Live Qdrant check: temporary `receipts_test` collection reached 3 points, was deleted, and did not exist afterward.

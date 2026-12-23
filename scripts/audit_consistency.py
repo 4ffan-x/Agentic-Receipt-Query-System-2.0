@@ -176,19 +176,16 @@ def _find_field_path(fields: dict[str, str], section: str, keys: set[str]) -> st
 
 def _header_text(payload: dict[str, Any]) -> str:
     texts: list[str] = []
-
-    def visit(value: Any) -> None:
-        if isinstance(value, dict):
-            if isinstance(value.get("text"), str):
-                texts.append(value["text"])
-            else:
-                for child in value.values():
-                    visit(child)
-        elif isinstance(value, list):
-            for child in value:
-                visit(child)
-
-    visit(payload.get("valid_line"))
+    for key in ("header", "header_text"):
+        value = payload.get(key)
+        if isinstance(value, str):
+            texts.append(value)
+    gt_parse = payload.get("gt_parse")
+    if isinstance(gt_parse, dict):
+        for key in ("header", "header_text"):
+            value = gt_parse.get(key)
+            if isinstance(value, str):
+                texts.append(value)
     return " ".join(texts)
 
 

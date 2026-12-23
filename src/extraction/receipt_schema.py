@@ -154,7 +154,22 @@ def detect_receipt_currency(
 ) -> ReceiptCurrencyDetection:
     """Choose one currency for a receipt from all amount fields and its header."""
     normalized_default = _validate_currency_settings(default_currency, currency_markers)
-    raw_amounts = list(amounts.values()) if isinstance(amounts, Mapping) else list(amounts)
+    if isinstance(amounts, Mapping):
+        allowed_field_names = {
+            "total",
+            "total_price",
+            "subtotal",
+            "subtotal_price",
+            "price",
+            "unitprice",
+        }
+        raw_amounts = [
+            raw
+            for path, raw in amounts.items()
+            if str(path).casefold().rsplit(".", 1)[-1] in allowed_field_names
+        ]
+    else:
+        raw_amounts = list(amounts)
     if any(not isinstance(raw, str) for raw in raw_amounts):
         raise TypeError("receipt amount fields must be strings")
     if not isinstance(header_text, str):

@@ -171,6 +171,36 @@ def test_bare_dollar_marks_the_receipt_ambiguous_unless_default_is_usd():
     assert resolved.review_flags == []
 
 
+def test_dollar_in_discount_field_is_not_currency_evidence():
+    result = detect_receipt_currency(
+        {
+            "gt_parse.menu.price": "60.000",
+            "gt_parse.sub_total.discount_price": "-60.000 $",
+            "gt_parse.total.total_price": "60.000",
+        },
+        header_text="",
+        default_currency="IDR",
+    )
+
+    assert result.currency == "IDR"
+    assert result.review_flags == []
+    assert "$" not in result.detected_markers
+
+
+def test_bare_dollar_in_item_or_total_price_field_stays_ambiguous():
+    item_result = detect_receipt_currency(
+        {"gt_parse.menu.0.price": "$100"},
+        default_currency="IDR",
+    )
+    total_result = detect_receipt_currency(
+        {"gt_parse.total.total_price": "$100"},
+        default_currency="IDR",
+    )
+
+    assert item_result.review_flags == ["AMBIGUOUS_CURRENCY"]
+    assert total_result.review_flags == ["AMBIGUOUS_CURRENCY"]
+
+
 def test_currency_marker_table_can_be_extended_by_configuration():
     markers = {**CURRENCY_MARKER_MAP, "LOCAL": "INR"}
     result = normalize_receipt_amounts(
