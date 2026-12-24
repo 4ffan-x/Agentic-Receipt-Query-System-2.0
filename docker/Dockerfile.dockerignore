@@ -1,0 +1,13 @@
+data/
+model/
+qdrant_storage/
+logs/
+venv/
+.venv/
+.git/
+eval/results/
+__pycache__/
+*.pyc
+PROJECT.md
+PROGRESS.md
+agent_logs/
