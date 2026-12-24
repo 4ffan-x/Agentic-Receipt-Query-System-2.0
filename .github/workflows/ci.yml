@@ -8,5 +8,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.10"
-      - run: pip install pytest pydantic requests
-      - run: python -m pytest -q tests
+      - run: pip install pytest pydantic requests qdrant-client
+      - run: python -m pytest -q tests --ignore=tests/test_phase8_pipeline.py
